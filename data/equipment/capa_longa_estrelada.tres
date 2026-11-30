@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/equipment/equipment_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/icones_equipamentos.png" id="2_icons"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/capa/capa_longa_estrelada.png" id="3_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icons")
+region = Rect2(32, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"capa_longa_estrelada"
+display_name = "Capa Longa Estrelada"
+description = "Capa longa bordada com estrelas."
+slot = 1
+icon = SubResource("AtlasTexture_icon")
+spritesheet = ExtResource("3_sheet")
+price = 600
+required_level = 20
+required_job = &"mago"
+defense = 5
+bonus_int = 3
+bonus_luk = 2
+bonus_mp = 15

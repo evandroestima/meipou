@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/habilidades/icones.png" id="2_icons"]
+[ext_resource type="PackedScene" path="res://scenes/skills/magic_shield.tscn" id="3_effect"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icons")
+region = Rect2(160, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"escudo"
+display_name = "Escudo"
+description = "Bolha que absorve ate 20 + 2 x INT de dano por 15 s."
+icon = SubResource("AtlasTexture_icon")
+mp_cost = 12
+cooldown = 20.0
+job = &"mago"
+min_level = 20
+max_level = 10
+effect_scene = ExtResource("3_effect")
+power = 0.0
+power_per_level = 0.0
+mp_cost_per_level = 0.5
+cooldown_per_level = -0.5
+effect_per_level = 0.12

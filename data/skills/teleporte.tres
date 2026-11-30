@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/habilidades/icones.png" id="2_icons"]
+[ext_resource type="PackedScene" path="res://scenes/skills/teleport.tscn" id="3_effect"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icons")
+region = Rect2(128, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"teleporte"
+display_name = "Teleporte"
+description = "Teleporta para frente, ou para cima/baixo segurando a seta. Instantaneo."
+icon = SubResource("AtlasTexture_icon")
+mp_cost = 6
+cooldown = 2.0
+job = &"mago"
+min_level = 15
+max_level = 10
+effect_scene = ExtResource("3_effect")
+power = 0.0
+cast_animation = &""
+power_per_level = 0.0
+mp_cost_per_level = 0.0
+cooldown_per_level = -0.1
+effect_per_level = 0.05

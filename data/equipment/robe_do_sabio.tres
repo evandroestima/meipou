@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/equipment/equipment_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/icones_equipamentos.png" id="2_icons"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/topo/robe_do_sabio.png" id="3_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icons")
+region = Rect2(96, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"robe_do_sabio"
+display_name = "Robe do Sabio"
+description = "Robe longo dos magos experientes."
+slot = 3
+icon = SubResource("AtlasTexture_icon")
+spritesheet = ExtResource("3_sheet")
+price = 700
+required_level = 15
+required_job = &"mago"
+defense = 8
+bonus_int = 3
+bonus_mp = 20

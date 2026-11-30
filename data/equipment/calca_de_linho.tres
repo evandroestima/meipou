@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/equipment/equipment_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/icones_equipamentos.png" id="2_icons"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/calca/calca_de_linho.png" id="3_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icons")
+region = Rect2(64, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"calca_de_linho"
+display_name = "Calca de Linho"
+description = "Calca simples e confortavel."
+slot = 2
+icon = SubResource("AtlasTexture_icon")
+spritesheet = ExtResource("3_sheet")
+price = 200
+required_level = 1
+defense = 2

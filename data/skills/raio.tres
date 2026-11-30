@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/habilidades/icones.png" id="2_icons"]
+[ext_resource type="PackedScene" path="res://scenes/skills/lightning.tscn" id="3_effect"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icons")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"raio"
+display_name = "Raio"
+description = "Um raio cai sobre o inimigo mais proximo a frente e atinge ate 3."
+icon = SubResource("AtlasTexture_icon")
+mp_cost = 14
+cooldown = 6.0
+job = &"mago"
+min_level = 12
+max_level = 10
+effect_scene = ExtResource("3_effect")
+power = 2.0
+power_per_level = 0.12
+mp_cost_per_level = 0.5
+cooldown_per_level = -0.2
+effect_per_level = 0.0

@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/magia/impacto.png" id="1_xxsnw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3pmt"]
+atlas = ExtResource("1_xxsnw")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_072c6"]
+atlas = ExtResource("1_xxsnw")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ga2g"]
+atlas = ExtResource("1_xxsnw")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnigd"]
+atlas = ExtResource("1_xxsnw")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3pmt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_072c6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ga2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnigd")
+}],
+"loop": 0,
+"name": &"impact",
+"speed": 16.0
+}]

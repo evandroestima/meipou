@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/equipment/equipment_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/icones_equipamentos.png" id="2_icons"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/topo/tunica_de_aprendiz.png" id="3_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icons")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"tunica_de_aprendiz"
+display_name = "Tunica de Aprendiz"
+description = "Tunica usada pelos aprendizes."
+slot = 3
+icon = SubResource("AtlasTexture_icon")
+spritesheet = ExtResource("3_sheet")
+price = 250
+required_level = 1
+defense = 3

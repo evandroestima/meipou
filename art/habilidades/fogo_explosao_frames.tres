@@ -1,0 +1,46 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/habilidades/fogo_explosao.png" id="1_hbhfb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2844n"]
+atlas = ExtResource("1_hbhfb")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3m35"]
+atlas = ExtResource("1_hbhfb")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gdum"]
+atlas = ExtResource("1_hbhfb")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cibh7"]
+atlas = ExtResource("1_hbhfb")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnrvj"]
+atlas = ExtResource("1_hbhfb")
+region = Rect2(192, 0, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2844n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3m35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gdum")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cibh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnrvj")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 14.0
+}]

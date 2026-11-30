@@ -1,0 +1,50 @@
+SPRITES PROVISÓRIOS — MAGO + EQUIPAMENTOS + MAPA
+================================================
+
+PERSONAGEM (player/)
+- Quadro: 48x80 px. Os pés ficam na linha y=77 do quadro.
+  No Godot, com AnimatedSprite2D "centered", use offset = (0, -37) para a origem ficar nos pés.
+- O sprite olha para a ESQUERDA. Use flip_h ao andar para a direita.
+- Linhas (iguais em TODAS as camadas):
+    1: idle  (3 quadros)
+    2: walk  (4 quadros)
+    3: jump  (quadro 0 = subindo, quadro 1 = caindo)
+    4: cast  (3 quadros)
+
+ORDEM DAS CAMADAS (de baixo para cima)
+  1 capa      (equipamento)
+  2 corpo     (base: pele, camiseta branca, bermuda, sapatos)
+  3 calca     (equipamento)
+  4 topo      (equipamento: parte de cima)
+  5 arma      (equipamento)
+  6 mao       (base: mão da frente, fica por cima da arma)
+  7 rosto     (base)
+  8 cabelo    (base)
+  9 chapeu    (equipamento)
+Sem equipamento: mostre só corpo, mao, rosto e cabelo.
+
+EQUIPAMENTOS (player/equipamentos/<slot>/)
+  chapeu: chapeu_pontudo_azul, boina_purpura
+  capa:   capa_curta_vermelha, capa_longa_estrelada
+  calca:  calca_de_linho, calca_azul_com_botas
+  topo:   tunica_de_aprendiz, robe_do_sabio
+  arma:   cajado_de_madeira, varinha_estelar
+icones_equipamentos.png: 32x32, linha 1 = primeiro item de cada slot, linha 2 = segundo,
+na ordem das colunas: chapeu, capa, calca, topo, arma.
+
+MAPA (mapa/)
+- tileset.png: tiles de 16x16 (o personagem tem 4 tiles de altura). Coordenadas (coluna, linha):
+    (0,0) grama canto esquerdo   (1,0) grama meio   (2,0) grama meio com flores   (3,0) grama canto direito
+    (0,1) terra borda esquerda   (1,1) terra meio   (2,1) terra meio com pedras   (3,1) terra borda direita
+    (0,2) terra base esquerda    (1,2) terra base   (2,2) terra base direita
+    (4,0) plataforma esquerda    (5,0) plataforma meio   (6,0) plataforma direita  -> one-way
+    (4,1) escada topo   (5,1) escada meio   (6,1) escada base
+    (7,0) corda topo    (7,1) corda meio    (7,2) corda base
+    (3,2) cogumelo   (4,2) tufo de grama   (5,2) tufo com flor vermelha   (6,2) tufo com flor amarela
+- decoracao/: arvore, arbusto, pedra, placa, cerca (a cerca emenda na horizontal).
+- fundos (960x540, emendam na horizontal), do mais distante ao mais próximo:
+    fundo_1_ceu, fundo_2_montanhas, fundo_3_floresta
+  Sugestão de parallax (motion_scale): 0.1, 0.3, 0.5.
+
+OUTROS
+- slime/, magia/, habilidades/: os mesmos arquivos das entregas anteriores.

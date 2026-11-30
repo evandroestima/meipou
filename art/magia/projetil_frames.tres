@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/magia/projetil.png" id="1_ctbmc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtkuh"]
+atlas = ExtResource("1_ctbmc")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vad8g"]
+atlas = ExtResource("1_ctbmc")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5ta5"]
+atlas = ExtResource("1_ctbmc")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgsrb"]
+atlas = ExtResource("1_ctbmc")
+region = Rect2(72, 0, 24, 24)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtkuh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vad8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5ta5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgsrb")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 12.0
+}]

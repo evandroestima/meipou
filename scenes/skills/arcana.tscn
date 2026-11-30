@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/effects/magic_projectile.tscn" id="1_base"]
+
+[node name="Arcana" instance=ExtResource("1_base")]
+speed = 300.0
+max_distance = 280.0
+max_hits = 3

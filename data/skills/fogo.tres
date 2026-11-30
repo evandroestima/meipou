@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/habilidades/icones.png" id="2_icons"]
+[ext_resource type="PackedScene" path="res://scenes/skills/fireball.tscn" id="3_effect"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icons")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"fogo"
+display_name = "Bola de Fogo"
+description = "Projetil que explode e causa dano em area."
+icon = SubResource("AtlasTexture_icon")
+mp_cost = 8
+cooldown = 3.0
+job = &"mago"
+min_level = 10
+max_level = 10
+effect_scene = ExtResource("3_effect")
+power = 1.6
+power_per_level = 0.1
+mp_cost_per_level = 0.4
+cooldown_per_level = -0.1
+effect_per_level = 0.0

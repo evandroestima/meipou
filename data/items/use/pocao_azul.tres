@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ConsumableData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/consumable_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/pocao_azul.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"pocao_azul"
+display_name = "Pocao Azul"
+description = "Pocao magica que recupera MP."
+icon = ExtResource("2_icon")
+category = 1
+max_stack = 100
+price = 200
+hp_restore = 0
+mp_restore = 100

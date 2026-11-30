@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/habilidades/gelo_congelado.png" id="1_lln50"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ctux"]
+atlas = ExtResource("1_lln50")
+region = Rect2(0, 0, 40, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b236o"]
+atlas = ExtResource("1_lln50")
+region = Rect2(40, 0, 40, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axyat"]
+atlas = ExtResource("1_lln50")
+region = Rect2(80, 0, 40, 36)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ctux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b236o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axyat")
+}],
+"loop": 1,
+"name": &"frozen",
+"speed": 6.0
+}]

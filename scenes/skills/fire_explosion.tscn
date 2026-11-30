@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/fire_explosion.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://art/habilidades/fogo_explosao_frames.tres" id="2_frames"]
+
+[node name="FireExplosion" type="Node2D"]
+z_index = 10
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"explode"

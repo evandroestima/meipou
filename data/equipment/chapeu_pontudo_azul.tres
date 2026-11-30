@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/equipment/equipment_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/icones_equipamentos.png" id="2_icons"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/chapeu/chapeu_pontudo_azul.png" id="3_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icons")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"chapeu_pontudo_azul"
+display_name = "Chapeu Pontudo Azul"
+description = "Chapeu classico de aprendiz de mago."
+slot = 0
+icon = SubResource("AtlasTexture_icon")
+spritesheet = ExtResource("3_sheet")
+price = 300
+required_level = 10
+required_job = &"mago"
+defense = 4
+bonus_int = 2
+bonus_mp = 10

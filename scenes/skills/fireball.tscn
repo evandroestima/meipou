@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/fireball.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://art/habilidades/fogo_projetil_frames.tres" id="2_frames"]
+[ext_resource type="PackedScene" path="res://scenes/skills/fire_explosion.tscn" id="3_explosion"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(16, 20)
+
+[node name="Fireball" type="Area2D"]
+z_index = 5
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_script")
+explosion_scene = ExtResource("3_explosion")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hit")

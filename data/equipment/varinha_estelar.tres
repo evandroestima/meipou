@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/equipment/equipment_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/icones_equipamentos.png" id="2_icons"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/arma/varinha_estelar.png" id="3_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icons")
+region = Rect2(128, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"varinha_estelar"
+display_name = "Varinha Estelar"
+description = "Varinha leve com uma estrela na ponta."
+slot = 4
+icon = SubResource("AtlasTexture_icon")
+spritesheet = ExtResource("3_sheet")
+price = 650
+required_level = 12
+required_job = &"mago"
+weapon_attack = 2
+magic_attack = 12
+bonus_int = 2

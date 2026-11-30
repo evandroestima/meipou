@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/habilidades/raio.png" id="1_pto23"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03qkn"]
+atlas = ExtResource("1_pto23")
+region = Rect2(0, 0, 40, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akvb0"]
+atlas = ExtResource("1_pto23")
+region = Rect2(40, 0, 40, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p03sq"]
+atlas = ExtResource("1_pto23")
+region = Rect2(80, 0, 40, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63bp6"]
+atlas = ExtResource("1_pto23")
+region = Rect2(120, 0, 40, 96)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_03qkn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akvb0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p03sq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63bp6")
+}],
+"loop": 0,
+"name": &"strike",
+"speed": 12.0
+}]

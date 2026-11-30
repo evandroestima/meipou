@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/habilidades/fogo_projetil.png" id="1_626ba"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0swxd"]
+atlas = ExtResource("1_626ba")
+region = Rect2(0, 0, 28, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi5sa"]
+atlas = ExtResource("1_626ba")
+region = Rect2(28, 0, 28, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ivw2"]
+atlas = ExtResource("1_626ba")
+region = Rect2(56, 0, 28, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nd8df"]
+atlas = ExtResource("1_626ba")
+region = Rect2(84, 0, 28, 24)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0swxd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pi5sa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ivw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nd8df")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 12.0
+}]

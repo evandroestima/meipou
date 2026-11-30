@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="JobData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/jobs/job_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/jobs/aprendiz.tres" id="2_parent"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"mago"
+display_name = "Mago"
+description = "Domina fogo gelo e raio. Fragil mas devastador a distancia."
+parent = ExtResource("2_parent")
+required_level = 10
+required_stat = 2
+required_stat_value = 20
+bonus_max_hp = 10
+bonus_max_mp = 40
+bonus_sp = 1

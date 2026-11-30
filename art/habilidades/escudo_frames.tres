@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/habilidades/escudo.png" id="1_hkfgh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76i3o"]
+atlas = ExtResource("1_hkfgh")
+region = Rect2(0, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxkan"]
+atlas = ExtResource("1_hkfgh")
+region = Rect2(64, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmt1m"]
+atlas = ExtResource("1_hkfgh")
+region = Rect2(128, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1xnq"]
+atlas = ExtResource("1_hkfgh")
+region = Rect2(192, 0, 64, 88)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76i3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxkan")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmt1m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1xnq")
+}],
+"loop": 1,
+"name": &"shield",
+"speed": 8.0
+}]

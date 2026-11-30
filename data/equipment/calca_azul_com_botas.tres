@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/equipment/equipment_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/icones_equipamentos.png" id="2_icons"]
+[ext_resource type="Texture2D" path="res://art/player/equipamentos/calca/calca_azul_com_botas.png" id="3_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icons")
+region = Rect2(64, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"calca_azul_com_botas"
+display_name = "Calca Azul com Botas"
+description = "Calca azul com botas de viagem."
+slot = 2
+icon = SubResource("AtlasTexture_icon")
+spritesheet = ExtResource("3_sheet")
+price = 400
+required_level = 10
+defense = 5
+bonus_dex = 1

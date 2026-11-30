@@ -1,0 +1,109 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/layered_sprite.gd" id="2_layered"]
+[ext_resource type="SpriteFrames" path="res://art/player/frames/corpo.tres" id="3_corpo"]
+[ext_resource type="SpriteFrames" path="res://art/player/frames/mao.tres" id="4_mao"]
+[ext_resource type="SpriteFrames" path="res://art/player/frames/rosto.tres" id="5_rosto"]
+[ext_resource type="SpriteFrames" path="res://art/player/frames/cabelo.tres" id="6_cabelo"]
+[ext_resource type="Script" path="res://scripts/equipment/equipment.gd" id="7_equipment"]
+[ext_resource type="Script" path="res://scripts/equipment/equipment_data.gd" id="17_equipdata"]
+[ext_resource type="Resource" path="res://data/equipment/tunica_de_aprendiz.tres" id="18_tunica"]
+[ext_resource type="Resource" path="res://data/equipment/calca_de_linho.tres" id="19_calca"]
+[ext_resource type="Resource" path="res://data/equipment/cajado_de_madeira.tres" id="20_cajado"]
+[ext_resource type="Resource" path="res://data/equipment/chapeu_pontudo_azul.tres" id="21_chapeu_pontudo_azul"]
+[ext_resource type="Resource" path="res://data/equipment/boina_purpura.tres" id="22_boina_purpura"]
+[ext_resource type="Resource" path="res://data/equipment/capa_curta_vermelha.tres" id="23_capa_curta_vermelha"]
+[ext_resource type="Resource" path="res://data/equipment/capa_longa_estrelada.tres" id="24_capa_longa_estrelada"]
+[ext_resource type="Resource" path="res://data/equipment/calca_azul_com_botas.tres" id="25_calca_azul_com_botas"]
+[ext_resource type="Resource" path="res://data/equipment/robe_do_sabio.tres" id="26_robe_do_sabio"]
+[ext_resource type="Resource" path="res://data/equipment/varinha_estelar.tres" id="27_varinha_estelar"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="28_itemdata"]
+[ext_resource type="Resource" path="res://data/items/use/pocao_vermelha.tres" id="29_pocao_vermelha"]
+[ext_resource type="Resource" path="res://data/items/use/pocao_azul.tres" id="30_pocao_azul"]
+[ext_resource type="PackedScene" path="res://scenes/effects/magic_projectile.tscn" id="8_projectile"]
+[ext_resource type="Script" path="res://scripts/skills/skill_set.gd" id="9_skillset"]
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="10_skilldata"]
+[ext_resource type="Resource" path="res://data/skills/arcana.tres" id="11_arcana"]
+[ext_resource type="Resource" path="res://data/skills/fogo.tres" id="12_fogo"]
+[ext_resource type="Resource" path="res://data/skills/gelo.tres" id="13_gelo"]
+[ext_resource type="Resource" path="res://data/skills/raio.tres" id="14_raio"]
+[ext_resource type="Resource" path="res://data/skills/teleporte.tres" id="15_teleporte"]
+[ext_resource type="Resource" path="res://data/skills/escudo.tres" id="16_escudo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(16, 62)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("1_script")
+projectile_scene = ExtResource("8_projectile")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_layered")
+master_layer = NodePath("Corpo")
+
+[node name="Capa" type="AnimatedSprite2D" parent="Visual"]
+visible = false
+offset = Vector2(0, -37)
+
+[node name="Corpo" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("3_corpo")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -37)
+
+[node name="Calca" type="AnimatedSprite2D" parent="Visual"]
+visible = false
+offset = Vector2(0, -37)
+
+[node name="Topo" type="AnimatedSprite2D" parent="Visual"]
+visible = false
+offset = Vector2(0, -37)
+
+[node name="Arma" type="AnimatedSprite2D" parent="Visual"]
+visible = false
+offset = Vector2(0, -37)
+
+[node name="Mao" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("4_mao")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -37)
+
+[node name="Rosto" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("5_rosto")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -37)
+
+[node name="Cabelo" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("6_cabelo")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -37)
+
+[node name="Chapeu" type="AnimatedSprite2D" parent="Visual"]
+visible = false
+offset = Vector2(0, -37)
+
+[node name="Equipment" type="Node" parent="."]
+script = ExtResource("7_equipment")
+starting_items = Array[ExtResource("17_equipdata")]([ExtResource("18_tunica"), ExtResource("19_calca"), ExtResource("20_cajado")])
+starting_inventory = Array[ExtResource("28_itemdata")]([ExtResource("21_chapeu_pontudo_azul"), ExtResource("22_boina_purpura"), ExtResource("23_capa_curta_vermelha"), ExtResource("24_capa_longa_estrelada"), ExtResource("25_calca_azul_com_botas"), ExtResource("26_robe_do_sabio"), ExtResource("27_varinha_estelar"), ExtResource("29_pocao_vermelha"), ExtResource("30_pocao_azul")])
+starting_inventory_amounts = Array[int]([1, 1, 1, 1, 1, 1, 1, 10, 5])
+starting_quick_slots = Array[ExtResource("28_itemdata")]([ExtResource("29_pocao_vermelha"), ExtResource("30_pocao_azul")])
+
+[node name="Skills" type="Node" parent="."]
+script = ExtResource("9_skillset")
+slots = Array[ExtResource("10_skilldata")]([ExtResource("11_arcana"), ExtResource("12_fogo"), ExtResource("13_gelo"), ExtResource("14_raio"), ExtResource("15_teleporte"), ExtResource("16_escudo")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -31)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -32)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0

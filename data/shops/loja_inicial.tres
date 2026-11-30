@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShopData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/shop/shop_data.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_itemdata"]
+[ext_resource type="Resource" path="res://data/items/use/pocao_vermelha.tres" id="3_vermelha"]
+[ext_resource type="Resource" path="res://data/items/use/pocao_laranja.tres" id="4_laranja"]
+[ext_resource type="Resource" path="res://data/items/use/pocao_azul.tres" id="5_azul"]
+[ext_resource type="Resource" path="res://data/equipment/chapeu_pontudo_azul.tres" id="6_chapeu"]
+[ext_resource type="Resource" path="res://data/equipment/calca_azul_com_botas.tres" id="7_calca"]
+
+[resource]
+script = ExtResource("1_script")
+shop_name = "LOJA DO MERCADOR"
+items = Array[ExtResource("2_itemdata")]([ExtResource("3_vermelha"), ExtResource("4_laranja"), ExtResource("5_azul"), ExtResource("6_chapeu"), ExtResource("7_calca")])

@@ -1,0 +1,78 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/monster.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monsters/musgo.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/drop_entry.gd" id="3_drop"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="4_itemdata"]
+[ext_resource type="Resource" path="res://data/equipment/chapeu_pontudo_azul.tres" id="10_chapeu_pontudo_azul"]
+[ext_resource type="Resource" path="res://data/equipment/boina_purpura.tres" id="11_boina_purpura"]
+[ext_resource type="Resource" path="res://data/equipment/capa_curta_vermelha.tres" id="12_capa_curta_vermelha"]
+[ext_resource type="Resource" path="res://data/equipment/capa_longa_estrelada.tres" id="13_capa_longa_estrelada"]
+[ext_resource type="Resource" path="res://data/equipment/calca_de_linho.tres" id="14_calca_de_linho"]
+[ext_resource type="Resource" path="res://data/equipment/calca_azul_com_botas.tres" id="15_calca_azul_com_botas"]
+[ext_resource type="Resource" path="res://data/equipment/tunica_de_aprendiz.tres" id="16_tunica_de_aprendiz"]
+[ext_resource type="Resource" path="res://data/equipment/robe_do_sabio.tres" id="17_robe_do_sabio"]
+[ext_resource type="Resource" path="res://data/equipment/cajado_de_madeira.tres" id="18_cajado_de_madeira"]
+[ext_resource type="Resource" path="res://data/equipment/varinha_estelar.tres" id="19_varinha_estelar"]
+[ext_resource type="Resource" path="res://data/items/etc/folha_de_musgo.tres" id="30_folha_de_musgo"]
+[ext_resource type="Resource" path="res://data/items/use/pocao_vermelha.tres" id="31_pocao_vermelha"]
+
+[sub_resource type="Resource" id="Resource_coins"]
+script = ExtResource("3_drop")
+chance = 0.75
+amount_min = 2
+amount_max = 8
+
+[sub_resource type="Resource" id="Resource_etc"]
+script = ExtResource("3_drop")
+kind = 1
+chance = 0.6
+amount_min = 1
+amount_max = 1
+items = Array[ExtResource("4_itemdata")]([ExtResource("30_folha_de_musgo")])
+
+[sub_resource type="Resource" id="Resource_potion"]
+script = ExtResource("3_drop")
+kind = 1
+chance = 0.08
+items = Array[ExtResource("4_itemdata")]([ExtResource("31_pocao_vermelha")])
+
+[sub_resource type="Resource" id="Resource_equipment"]
+script = ExtResource("3_drop")
+kind = 1
+chance = 0.08
+items = Array[ExtResource("4_itemdata")]([ExtResource("10_chapeu_pontudo_azul"), ExtResource("11_boina_purpura"), ExtResource("12_capa_curta_vermelha"), ExtResource("13_capa_longa_estrelada"), ExtResource("14_calca_de_linho"), ExtResource("15_calca_azul_com_botas"), ExtResource("16_tunica_de_aprendiz"), ExtResource("17_robe_do_sabio"), ExtResource("18_cajado_de_madeira"), ExtResource("19_varinha_estelar")])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contact"]
+size = Vector2(12, 9)
+
+[node name="Musgo" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_script")
+drops = Array[ExtResource("3_drop")]([SubResource("Resource_coins"), SubResource("Resource_etc"), SubResource("Resource_potion"), SubResource("Resource_equipment")])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+offset = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="EdgeRay" type="RayCast2D" parent="."]
+position = Vector2(8, -2)
+target_position = Vector2(0, 8)
+collision_mask = 9
+
+[node name="ContactArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea"]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_contact")

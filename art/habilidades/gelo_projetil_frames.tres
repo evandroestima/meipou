@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/habilidades/gelo_projetil.png" id="1_qyvkw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xcsj"]
+atlas = ExtResource("1_qyvkw")
+region = Rect2(0, 0, 28, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jj8b"]
+atlas = ExtResource("1_qyvkw")
+region = Rect2(28, 0, 28, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rasp"]
+atlas = ExtResource("1_qyvkw")
+region = Rect2(56, 0, 28, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ae0mn"]
+atlas = ExtResource("1_qyvkw")
+region = Rect2(84, 0, 28, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xcsj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jj8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4rasp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ae0mn")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 12.0
+}]
