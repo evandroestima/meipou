@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/monster.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monsters/espirito_de_brasa.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/drop_entry.gd" id="3_drop"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="4_itemdata"]
+[ext_resource type="Resource" path="res://data/items/etc/brasa_eterna.tres" id="5_fragmento"]
+[ext_resource type="Resource" path="res://data/quests/prova_das_chamas.tres" id="6_quest"]
+
+[sub_resource type="Resource" id="Resource_coins"]
+script = ExtResource("3_drop")
+chance = 0.6
+amount_min = 20
+amount_max = 45
+
+[sub_resource type="Resource" id="Resource_fragment"]
+script = ExtResource("3_drop")
+kind = 1
+chance = 1.0
+items = Array[ExtResource("4_itemdata")]([ExtResource("5_fragmento")])
+required_quest = ExtResource("6_quest")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(20, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contact"]
+size = Vector2(22, 30)
+
+[node name="EspiritoDeBrasa" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_script")
+display_name = "ESPIRITO DE BRASA"
+level = 18
+max_hp = 320
+defense = 2
+walk_speed = 34.0
+contact_damage_min = 28
+contact_damage_max = 36
+xp_reward = 55
+drops = Array[ExtResource("3_drop")]([SubResource("Resource_coins"), SubResource("Resource_fragment")])
+patrol_radius = 90.0
+aggressive = true
+aggro_range = Vector2(90, 40)
+hp_bar_height = 44.0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="EdgeRay" type="RayCast2D" parent="."]
+position = Vector2(10, -2)
+target_position = Vector2(0, 8)
+collision_mask = 9
+
+[node name="ContactArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_contact")

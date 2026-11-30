@@ -1,10 +1,10 @@
 extends Control
 ## Janela de atributos (ação `stats_window`, padrão C; configurável no menu). Mostra a classe,
-## STR/DEX/INT/LUK (total, com o bônus dos equipamentos em verde), os pontos livres (AP), o dano
-## e a defesa. Clique no "+" gasta 1 AP; Shift+clique gasta todos naquele atributo.
+## STR/DEX/INT/LUK (total, com o bônus dos equipamentos em verde), os pontos livres (AP), o dano,
+## a defesa, o crítico (LUK) e a esquiva (DEX) — ver Combat. Clique no "+" gasta 1 AP; Shift+clique gasta todos naquele atributo.
 ## Chame bind(player) uma vez (o dano vem das fórmulas do Player).
 
-const WINDOW_SIZE := Vector2(124, 146)
+const WINDOW_SIZE := Vector2(124, 168)
 const MARGIN := 8
 const ROW_H := 11
 const ROWS_Y := 30
@@ -21,8 +21,8 @@ const PLUS_BG := Color(0.30, 0.55, 0.30)
 const PLUS_HOVER := Color(0.45, 0.80, 0.45)
 const OUTLINE := Color(0.05, 0.03, 0.07)
 
-## Atributos ainda sem uso aparecem mais apagados.
-const USED_STATS := [0, 2]  # STR, INT
+## Atributos ainda sem uso aparecem mais apagados (hoje todos têm efeito).
+const USED_STATS := [0, 1, 2, 3]
 
 var _player: Player
 var _hover: int = -1
@@ -120,6 +120,10 @@ func _draw() -> void:
 		_draw_right("%d-%d" % [magic.x, magic.y], Vector2(value_x, y + 2 + ROW_H), TEXT)
 		PixelFont.draw_text(self, Vector2(MARGIN, y + 2 + ROW_H * 2), "DEFESA", TEXT, 1, OUTLINE)
 		_draw_right(str(_player.defense()), Vector2(value_x, y + 2 + ROW_H * 2), TEXT)
+		PixelFont.draw_text(self, Vector2(MARGIN, y + 2 + ROW_H * 3), "CRITICO", TEXT, 1, OUTLINE)
+		_draw_right("%d%%" % roundi(Combat.crit_chance(_player) * 100.0), Vector2(value_x, y + 2 + ROW_H * 3), TEXT)
+		PixelFont.draw_text(self, Vector2(MARGIN, y + 2 + ROW_H * 4), "ESQUIVA", TEXT, 1, OUTLINE)
+		_draw_right("%.1f%%" % (Combat.dodge_chance(_player, PlayerStats.level) * 100.0), Vector2(value_x, y + 2 + ROW_H * 4), TEXT)
 
 	if PlayerStats.ability_points > 0:
 		PixelFont.draw_text(self, Vector2(MARGIN, WINDOW_SIZE.y - 11), "SHIFT+CLIQUE: TODOS", DIM, 1, OUTLINE)

@@ -3,7 +3,8 @@ extends Resource
 ## Uma classe (profissão) do personagem; um .tres por classe em res://data/jobs/.
 ## As classes formam uma árvore pelo `parent`: Aprendiz (inicial) -> Mago -> ...
 ## O avanço é feito com um NPC (Npc.job_advancer), que oferece as classes filhas da atual
-## (next_jobs) quando o jogador cumpre os requisitos (nível e atributo).
+## (next_jobs) quando o jogador cumpre os requisitos (nível, atributo e, se houver, a missão
+## `required_quest` concluída).
 ## Habilidades ficam na aba da sua classe (SkillData.job) e só podem ser aprendidas e usadas
 ## pela própria classe ou por uma classe que descende dela.
 
@@ -19,6 +20,8 @@ const DIR := "res://data/jobs"
 @export_enum("STR", "DEX", "INT", "LUK") var required_stat: int = 2
 ## 0 = sem requisito de atributo.
 @export var required_stat_value: int = 0
+## Missão que precisa estar concluída para avançar (null = nenhuma).
+@export var required_quest: QuestData
 ## Bônus fixos de HP/MP máximos desta classe (somam com os das classes anteriores).
 @export var bonus_max_hp: int = 0
 @export var bonus_max_mp: int = 0

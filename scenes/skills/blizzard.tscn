@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/blizzard.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://art/habilidades/gelo_congelado_frames.tres" id="2_frozen"]
+
+[node name="Blizzard" type="Node2D"]
+script = ExtResource("1_script")
+half_width = 96.0
+max_targets = 6
+hits = 4
+hit_interval = 0.22
+star_count = 22
+frozen_frames = ExtResource("2_frozen")

@@ -1,0 +1,136 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_qll0j"]
+[ext_resource type="Texture2D" path="res://art/mapa/fundo_1_ceu.png" id="2_ds4jv"]
+[ext_resource type="Texture2D" path="res://art/mapa/fundo_2_montanhas.png" id="3_3o4wp"]
+[ext_resource type="Texture2D" path="res://art/mapa/fundo_3_floresta.png" id="4_pigep"]
+[ext_resource type="Texture2D" path="res://art/mapa/decoracao/pedra.png" id="5_1dmcu"]
+[ext_resource type="Texture2D" path="res://art/mapa/decoracao/arbusto.png" id="6_5kykg"]
+[ext_resource type="TileSet" path="res://art/mapa/tileset.tres" id="7_ngnp2"]
+[ext_resource type="Script" path="res://scripts/level/climbable_tiles.gd" id="8_xu5um"]
+[ext_resource type="Script" path="res://scripts/monster_spawner.gd" id="9_g50uc"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/eco_arcano.tscn" id="10_kynqb"]
+[ext_resource type="PackedScene" path="res://scenes/level/portal.tscn" id="11_bcu4l"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="12_d1mvi"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="13_ay40w"]
+
+[node name="Trial" type="Node2D" unique_id=630349184]
+script = ExtResource("1_qll0j")
+map_size = Vector2i(800, 480)
+map_name = "SALA DA PROVA"
+return_scene = "res://scenes/levels/town.tscn"
+return_portal = "ChegadaProva"
+
+[node name="Backgrounds" type="Node2D" parent="." unique_id=132178125]
+
+[node name="Fundo1Ceu" type="Parallax2D" parent="Backgrounds" unique_id=996997986]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(960, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Fundo1Ceu" unique_id=1762892582]
+position = Vector2(0, -150)
+texture = ExtResource("2_ds4jv")
+centered = false
+
+[node name="Fundo2Montanhas" type="Parallax2D" parent="Backgrounds" unique_id=1582805265]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(960, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Fundo2Montanhas" unique_id=976922894]
+position = Vector2(0, -120)
+texture = ExtResource("3_3o4wp")
+centered = false
+
+[node name="Fundo3Floresta" type="Parallax2D" parent="Backgrounds" unique_id=1844621353]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(960, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Fundo3Floresta" unique_id=1537471290]
+position = Vector2(0, -90)
+texture = ExtResource("4_pigep")
+centered = false
+
+[node name="Decoration" type="Node2D" parent="." unique_id=1139900675]
+
+[node name="Pedra1" type="Sprite2D" parent="Decoration" unique_id=1426256490]
+position = Vector2(150, 414)
+texture = ExtResource("5_1dmcu")
+centered = false
+
+[node name="Pedra2" type="Sprite2D" parent="Decoration" unique_id=926003067]
+position = Vector2(560, 414)
+texture = ExtResource("5_1dmcu")
+centered = false
+
+[node name="Arbusto1" type="Sprite2D" parent="Decoration" unique_id=920642195]
+position = Vector2(700, 408)
+texture = ExtResource("6_5kykg")
+centered = false
+
+[node name="Climbables" type="TileMapLayer" parent="." unique_id=1800378138]
+tile_set = ExtResource("7_ngnp2")
+script = ExtResource("8_xu5um")
+surface_layers = Array[NodePath]([NodePath("../Ground"), NodePath("../Platforms")])
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1508234762]
+tile_map_data = PackedByteArray("AAAAABsAAAACAAAAAAAAABwAAAABAAEAAAAAAB0AAAABAAIAAAABABsAAAABAAAAAAABABwAAAABAAEAAAABAB0AAAABAAIAAAACABsAAAABAAAAAAACABwAAAABAAEAAAACAB0AAAABAAIAAAADABsAAAABAAAAAAADABwAAAACAAEAAAADAB0AAAABAAIAAAAEABsAAAABAAAAAAAEABwAAAABAAEAAAAEAB0AAAABAAIAAAAFABsAAAABAAAAAAAFABwAAAABAAEAAAAFAB0AAAABAAIAAAAGABsAAAABAAAAAAAGABwAAAABAAEAAAAGAB0AAAABAAIAAAAHABsAAAABAAAAAAAHABwAAAABAAEAAAAHAB0AAAABAAIAAAAIABsAAAABAAAAAAAIABwAAAABAAEAAAAIAB0AAAABAAIAAAAJABsAAAACAAAAAAAJABwAAAABAAEAAAAJAB0AAAABAAIAAAAKABsAAAABAAAAAAAKABwAAAABAAEAAAAKAB0AAAABAAIAAAALABsAAAABAAAAAAALABwAAAABAAEAAAALAB0AAAABAAIAAAAMABsAAAABAAAAAAAMABwAAAABAAEAAAAMAB0AAAABAAIAAAANABsAAAABAAAAAAANABwAAAABAAEAAAANAB0AAAABAAIAAAAOABsAAAABAAAAAAAOABwAAAACAAEAAAAOAB0AAAABAAIAAAAPABsAAAABAAAAAAAPABwAAAABAAEAAAAPAB0AAAABAAIAAAAQABsAAAABAAAAAAAQABwAAAABAAEAAAAQAB0AAAABAAIAAAARABsAAAABAAAAAAARABwAAAABAAEAAAARAB0AAAABAAIAAAASABsAAAACAAAAAAASABwAAAABAAEAAAASAB0AAAABAAIAAAATABsAAAABAAAAAAATABwAAAABAAEAAAATAB0AAAABAAIAAAAUABsAAAABAAAAAAAUABwAAAABAAEAAAAUAB0AAAABAAIAAAAVABsAAAABAAEAAAAVABwAAAABAAEAAAAVAB0AAAABAAIAAAAWABsAAAABAAEAAAAWABwAAAABAAEAAAAWAB0AAAABAAIAAAAXABsAAAABAAEAAAAXABwAAAABAAEAAAAXAB0AAAABAAIAAAAYABsAAAABAAEAAAAYABwAAAABAAEAAAAYAB0AAAABAAIAAAAZABsAAAABAAEAAAAZABwAAAACAAEAAAAZAB0AAAABAAIAAAAaABsAAAABAAEAAAAaABwAAAABAAEAAAAaAB0AAAABAAIAAAAbABsAAAABAAEAAAAbABwAAAABAAEAAAAbAB0AAAABAAIAAAAcABsAAAABAAEAAAAcABwAAAABAAEAAAAcAB0AAAABAAIAAAAdABsAAAABAAEAAAAdABwAAAABAAEAAAAdAB0AAAABAAIAAAAeABsAAAACAAEAAAAeABwAAAABAAEAAAAeAB0AAAABAAIAAAAfABsAAAABAAAAAAAfABwAAAABAAEAAAAfAB0AAAABAAIAAAAgABsAAAABAAAAAAAgABwAAAABAAEAAAAgAB0AAAABAAIAAAAhABsAAAABAAAAAAAhABwAAAABAAEAAAAhAB0AAAABAAIAAAAiABsAAAABAAAAAAAiABwAAAABAAEAAAAiAB0AAAABAAIAAAAjABsAAAABAAAAAAAjABwAAAABAAEAAAAjAB0AAAABAAIAAAAkABsAAAACAAAAAAAkABwAAAACAAEAAAAkAB0AAAABAAIAAAAlABsAAAABAAAAAAAlABwAAAABAAEAAAAlAB0AAAABAAIAAAAmABsAAAABAAAAAAAmABwAAAABAAEAAAAmAB0AAAABAAIAAAAnABsAAAABAAAAAAAnABwAAAABAAEAAAAnAB0AAAABAAIAAAAoABsAAAABAAAAAAAoABwAAAABAAEAAAAoAB0AAAABAAIAAAApABsAAAABAAAAAAApABwAAAABAAEAAAApAB0AAAABAAIAAAAqABsAAAABAAAAAAAqABwAAAABAAEAAAAqAB0AAAABAAIAAAArABsAAAABAAAAAAArABwAAAABAAEAAAArAB0AAAABAAIAAAAsABsAAAABAAAAAAAsABwAAAABAAEAAAAsAB0AAAABAAIAAAAtABsAAAACAAAAAAAtABwAAAABAAEAAAAtAB0AAAABAAIAAAAuABsAAAABAAAAAAAuABwAAAABAAEAAAAuAB0AAAABAAIAAAAvABsAAAABAAAAAAAvABwAAAACAAEAAAAvAB0AAAABAAIAAAAwABsAAAABAAAAAAAwABwAAAABAAEAAAAwAB0AAAABAAIAAAAxABsAAAABAAAAAAAxABwAAAABAAEAAAAxAB0AAAABAAIAAAAVABkAAAAAAAAAAAAVABoAAAAAAAEAAAAWABkAAAABAAAAAAAWABoAAAABAAEAAAAXABkAAAABAAAAAAAXABoAAAABAAEAAAAYABkAAAABAAAAAAAYABoAAAACAAEAAAAZABkAAAABAAAAAAAZABoAAAABAAEAAAAaABkAAAACAAAAAAAaABoAAAABAAEAAAAbABkAAAABAAAAAAAbABoAAAABAAEAAAAcABkAAAABAAAAAAAcABoAAAABAAEAAAAdABkAAAABAAAAAAAdABoAAAABAAEAAAAeABkAAAADAAAAAAAeABoAAAADAAEAAAA=")
+tile_set = ExtResource("7_ngnp2")
+
+[node name="Platforms" type="TileMapLayer" parent="." unique_id=1059692495]
+tile_set = ExtResource("7_ngnp2")
+
+[node name="DecorTiles" type="TileMapLayer" parent="." unique_id=477187911]
+tile_map_data = PackedByteArray("AAAIABoAAAADAAIAAAAQABoAAAAEAAIAAAAZABgAAAAFAAIAAAAmABoAAAAEAAIAAAAtABoAAAADAAIAAAA=")
+tile_set = ExtResource("7_ngnp2")
+
+[node name="Monsters" type="Node2D" parent="." unique_id=1381277153]
+
+[node name="Spawner1" type="Marker2D" parent="Monsters" unique_id=858195638]
+position = Vector2(210, 432)
+script = ExtResource("9_g50uc")
+monster_scene = ExtResource("10_kynqb")
+respawn_time = 5.0
+
+[node name="Spawner2" type="Marker2D" parent="Monsters" unique_id=943729911]
+position = Vector2(290, 432)
+script = ExtResource("9_g50uc")
+monster_scene = ExtResource("10_kynqb")
+respawn_time = 5.0
+
+[node name="Spawner3" type="Marker2D" parent="Monsters" unique_id=939821027]
+position = Vector2(400, 400)
+script = ExtResource("9_g50uc")
+monster_scene = ExtResource("10_kynqb")
+respawn_time = 5.0
+
+[node name="Spawner4" type="Marker2D" parent="Monsters" unique_id=868690923]
+position = Vector2(450, 400)
+script = ExtResource("9_g50uc")
+monster_scene = ExtResource("10_kynqb")
+respawn_time = 5.0
+
+[node name="Spawner5" type="Marker2D" parent="Monsters" unique_id=831558201]
+position = Vector2(580, 432)
+script = ExtResource("9_g50uc")
+monster_scene = ExtResource("10_kynqb")
+respawn_time = 5.0
+
+[node name="Spawner6" type="Marker2D" parent="Monsters" unique_id=634966861]
+position = Vector2(690, 432)
+script = ExtResource("9_g50uc")
+monster_scene = ExtResource("10_kynqb")
+respawn_time = 5.0
+
+[node name="PortalSaida" parent="." unique_id=1156951836 instance=ExtResource("11_bcu4l")]
+position = Vector2(32, 432)
+target_scene = "res://scenes/levels/town.tscn"
+target_portal = "ChegadaProva"
+label = "VILA AURORA"
+
+[node name="Tint" type="CanvasModulate" parent="." unique_id=402885102]
+color = Color(0.68, 0.6, 0.9, 1)
+
+[node name="Player" parent="." unique_id=1934167307 instance=ExtResource("12_d1mvi")]
+position = Vector2(72, 432)
+
+[node name="HUD" parent="." unique_id=1799699594 instance=ExtResource("13_ay40w")]

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_itemdata"]
+[ext_resource type="Resource" path="res://data/quests/slimes_na_estrada.tres" id="9_required"]
+[ext_resource type="Resource" path="res://data/items/etc/espinho_de_ourico.tres" id="4_espinho_de_ourico"]
+[ext_resource type="Resource" path="res://data/equipment/calca_azul_com_botas.tres" id="5_calca_azul_com_botas"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"espinhos_no_caminho"
+title = "Espinhos no caminho"
+description = "Ouricos rosnadores apareceram depois da cerca. Eles atacam quem chega perto! Derrote 6 e traga 4 espinhos como prova."
+progress_text = "Os ouricos ficam depois da cerca. Cuidado: eles avancam sozinhos."
+complete_text = "Belo trabalho. Estas botas vao te deixar mais firme no campo."
+min_level = 6
+required_quest = ExtResource("9_required")
+kill_monsters = Array[String](["ourico"])
+kill_counts = Array[int]([6])
+collect_items = Array[ExtResource("2_itemdata")]([ExtResource("4_espinho_de_ourico")])
+collect_counts = Array[int]([4])
+reward_exp = 400
+reward_coins = 600
+reward_items = Array[ExtResource("2_itemdata")]([ExtResource("5_calca_azul_com_botas")])
+reward_counts = Array[int]([1])

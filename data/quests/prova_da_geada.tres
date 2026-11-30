@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_itemdata"]
+[ext_resource type="Resource" path="res://data/items/etc/cristal_de_geada.tres" id="3_item"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"prova_da_geada"
+title = "A prova da geada"
+description = "O gelo pede paciencia e controle. Na Sala da Geada vivem espiritos de geada: derrote-os e traga 20 cristais de geada. Lembre: so pode seguir um caminho."
+progress_text = "Os cristais so aparecem enquanto a prova esta valendo. Quer voltar para a Sala da Geada?"
+complete_text = "20 cristais, todos inteiros. Voce tem a calma de um criomante."
+min_level = 20
+required_job = &"mago"
+required_job_exact = true
+collect_items = Array[ExtResource("2_itemdata")]([ExtResource("3_item")])
+collect_counts = Array[int]([20])
+trial_scene = "res://scenes/levels/trial_ice.tscn"
+trial_label = "ENTRAR NA SALA DA GEADA"
+reward_exp = 1200
+reward_coins = 0

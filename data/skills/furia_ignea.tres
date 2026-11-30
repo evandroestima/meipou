@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/skills/furia_ignea.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/skills/fire_fury.tscn" id="3_effect"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"furia_ignea"
+display_name = "Furia Ignea"
+description = "Magia muito maior por 45 segundos, mas defesa menor."
+icon = ExtResource("2_icon")
+job = &"piromante"
+min_level = 20
+max_level = 10
+effect_scene = ExtResource("3_effect")
+mp_cost = 25
+cooldown = 45.0
+power = 0.0
+mp_cost_per_level = 0.5
+cooldown_per_level = -1.0
+effect_per_level = 0.12

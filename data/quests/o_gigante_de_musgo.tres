@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_itemdata"]
+[ext_resource type="Resource" path="res://data/quests/espinhos_no_caminho.tres" id="9_required"]
+[ext_resource type="Resource" path="res://data/equipment/capa_longa_estrelada.tres" id="4_capa_longa_estrelada"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"o_gigante_de_musgo"
+title = "O gigante de musgo"
+description = "No fim do campo acordou um golem coberto de musgo. Ele pisa forte e arremessa pedras. Pule para fugir do pisao. Derrote o golem!"
+progress_text = "O golem fica no fim do campo. Volte quando ele cair."
+complete_text = "Voce derrotou o golem! A vila inteira esta em divida com voce. Leve esta capa."
+min_level = 12
+required_quest = ExtResource("9_required")
+kill_monsters = Array[String](["golem"])
+kill_counts = Array[int]([1])
+reward_exp = 2000
+reward_coins = 3000
+reward_items = Array[ExtResource("2_itemdata")]([ExtResource("4_capa_longa_estrelada")])
+reward_counts = Array[int]([1])

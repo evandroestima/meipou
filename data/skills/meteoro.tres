@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/skills/meteoro.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/skills/meteor.tscn" id="3_effect"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"meteoro"
+display_name = "Meteoro"
+description = "Um meteoro cai a frente e explode, acertando ate 10 inimigos."
+icon = ExtResource("2_icon")
+job = &"piromante"
+min_level = 22
+max_level = 10
+effect_scene = ExtResource("3_effect")
+element = &"fire"
+mp_cost = 36
+cooldown = 9.0
+power = 3.0
+power_per_level = 0.2
+mp_cost_per_level = 1.2
+cooldown_per_level = -0.3
+effect_per_level = 0.05

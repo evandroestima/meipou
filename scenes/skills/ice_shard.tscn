@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/skills/ice_lance.tscn" id="1_base"]
+
+[node name="IceShard" instance=ExtResource("1_base")]
+modulate = Color(0.75, 0.95, 1, 1)
+scale = Vector2(1.5, 1.5)
+speed = 300.0
+max_distance = 300.0
+max_hits = 4
+freeze_time = 2.0

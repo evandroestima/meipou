@@ -2,6 +2,7 @@ extends NpcWindow
 ## Avanço de classe (aberta pelo Npc com `job_advancer`): mostra a classe atual e as classes
 ## que avançam dela (JobData.next_jobs), com requisitos (verde = cumpre, vermelho = falta),
 ## bônus e o botão AVANCAR. Grupo "job_window". Trava o jogador (ver NpcWindow).
+## A altura acompanha o número de opções (ex.: 3 caminhos do Mago).
 
 const MARGIN := 8
 const OPTION_Y := 30
@@ -26,7 +27,16 @@ func bind(player: Player) -> void:
 
 func open(npc: Node2D, npc_name: String) -> void:
 	title = npc_name
+	_fit()
 	open_for(npc)
+
+
+func _fit() -> void:
+	var height := OPTION_Y + maxi(_options().size(), 1) * OPTION_H + 16
+	if window_size.y != height:
+		window_size.y = height
+		size = window_size
+		queue_redraw()
 
 
 func _options() -> Array[JobData]:
@@ -45,6 +55,7 @@ func _on_background_clicked(pos: Vector2) -> void:
 		if _button_rect(i).has_point(pos):
 			var problem := PlayerStats.advance_job(options[i])
 			if problem == "":
+				_fit()
 				show_message("AGORA VOCE E %s" % options[i].display_name.to_upper())
 			else:
 				show_message("PRECISA " + problem)
@@ -78,6 +89,11 @@ func _draw_option(index: int, job: JobData) -> void:
 		var stat_ok := PlayerStats.get_stat(job.required_stat) >= job.required_stat_value
 		var stat_text := "%s %d" % [PlayerStats.STAT_NAMES[job.required_stat], job.required_stat_value]
 		PixelFont.draw_text(self, Vector2(x, top + 26), stat_text, MEETS if stat_ok else BAD, 1, OUTLINE)
+		x += PixelFont.text_width(stat_text, 1) + 10
+	if job.required_quest != null:
+		var quest_ok := Quests.status(job.required_quest) == Quests.Status.DONE
+		PixelFont.draw_text(self, Vector2(x, top + 26), "MISSAO: " + job.required_quest.title.to_upper(),
+				MEETS if quest_ok else BAD, 1, OUTLINE)
 
 	# Bônus ao avançar.
 	var bonus: PackedStringArray = []

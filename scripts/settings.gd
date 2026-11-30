@@ -18,6 +18,7 @@ const REBINDABLE := [
 	[&"inventory_window", "INVENTARIO"],
 	[&"equipment_window", "EQUIPAMENTOS"],
 	[&"skill_window", "HABILIDADES"],
+	[&"quest_window", "MISSOES"],
 	[&"interact", "INTERAGIR"],
 	[&"quick_item_1", "ITEM RAPIDO 1"],
 	[&"quick_item_2", "ITEM RAPIDO 2"],

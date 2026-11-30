@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_itemdata"]
+[ext_resource type="Resource" path="res://data/items/use/pocao_vermelha.tres" id="3_pocao_vermelha"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"slimes_na_estrada"
+title = "Slimes na estrada"
+description = "Os slimes tomaram a estrada para o campo. Ninguem consegue passar com a carroca! Derrote 8 slimes e volte aqui."
+progress_text = "Ainda tem slime pulando na estrada. Volte quando derrotar 8."
+complete_text = "A estrada esta livre de novo. Obrigado aventureiro! Leve estas pocoes."
+min_level = 1
+kill_monsters = Array[String](["slime"])
+kill_counts = Array[int]([8])
+reward_exp = 80
+reward_coins = 150
+reward_items = Array[ExtResource("2_itemdata")]([ExtResource("3_pocao_vermelha")])
+reward_counts = Array[int]([5])

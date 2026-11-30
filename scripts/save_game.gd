@@ -10,6 +10,7 @@ extends Node
 ## - progresso (PlayerStats.to_dict): nome, modo dev, nível, EXP, moedas, atributos, AP, classe,
 ##   SP, níveis de habilidade e a barra de habilidades;
 ## - inventário (abas com pilhas), equipados e atalhos (Inventory.to_dict), pelo `id` dos itens;
+## - missões (Quests.to_dict);
 ## - estado do personagem: HP, MP, cena e posição.
 ##
 ## Quando salva (só com um personagem carregado): ~AUTOSAVE_DELAY s depois de qualquer mudança
@@ -20,7 +21,10 @@ extends Node
 ## Itens são achados pelo id no autoload ItemDB: renomear o .tres não quebra o save; um id que
 ## não existe mais é ignorado (com aviso).
 ## Versões: 1 = inventário só de equipamentos (lista "slots"); 2 = abas, pilhas e atalhos;
-## 3 = classe, SP e níveis de habilidade; 4 = nome e modo dev (ausentes = "AVENTUREIRO", não dev).
+## 3 = classe, SP e níveis de habilidade; 4 = nome e modo dev (ausentes = "AVENTUREIRO", não dev);
+## 5 = missões ("quests"; ausente = nenhuma).
+## Viagem entre mapas (portais, morte no campo): travel_to(cena, portal, avisos) escurece a tela,
+## troca de cena e o Player nasce no portal `pending_portal` (ou no ponto inicial do mapa).
 ## O save único antigo (user://save.json) vira o espaço 1 na primeira execução.
 
 signal saved
@@ -28,12 +32,14 @@ signal loaded
 
 const SAVE_DIR := "user://saves"
 const SLOT_COUNT := 3
-const VERSION := 4
+const VERSION := 5
 ## Save único das versões anteriores (migrado para o espaço 1).
 const LEGACY_PATH := "user://save.json"
 const TITLE_SCENE := "res://scenes/title_screen.tscn"
 ## Onde um personagem novo começa.
-const FIRST_SCENE := "res://scenes/levels/test_level.tscn"
+const FIRST_SCENE := "res://scenes/levels/town.tscn"
+## Duração de cada metade do escurecimento ao viajar entre mapas.
+const FADE_TIME := 0.2
 ## Espera depois de uma mudança antes de gravar (junta várias mudanças seguidas numa gravação).
 const AUTOSAVE_DELAY := 2.0
 ## Gravação periódica (para HP, MP e posição, que mudam o tempo todo).
@@ -50,6 +56,12 @@ var save_path: String = ""
 var active_slot: int = -1
 ## Estado do personagem lido do save, aplicado pelo Player ao nascer (e então limpo).
 var pending_player: Dictionary = {}
+## Portal (nome do nó no grupo "portals") onde o Player nasce no próximo mapa; "" = ponto inicial.
+var pending_portal: String = ""
+## Textos mostrados sobre o Player ao chegar (ex.: "VOCE MORREU"): [[texto, cor], ...].
+var pending_notices: Array = []
+var _traveling: bool = false
+var _fade: ColorRect
 
 var _dirty_left: float = -1.0
 var _interval_left: float = AUTOSAVE_INTERVAL
@@ -77,6 +89,15 @@ func _ready() -> void:
 	PlayerStats.stats_changed.connect(_on_progress_changed)
 	PlayerStats.skills_changed.connect(_on_progress_changed)
 	Inventory.changed.connect(_on_progress_changed)
+	Quests.quests_changed.connect(_on_progress_changed)
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	_fade = ColorRect.new()
+	_fade.color = Color(0, 0, 0, 0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(_fade)
 
 
 func _process(delta: float) -> void:
@@ -208,6 +229,37 @@ func return_to_title() -> void:
 	get_tree().change_scene_to_file.call_deferred(TITLE_SCENE)
 
 
+## Vai para outro mapa: escurece, troca de cena e o Player nasce no portal `portal` da cena
+## nova ("" = ponto inicial do mapa), com o HP/MP atuais. `notices` = [[texto, cor], ...]
+## mostrados sobre o Player ao chegar. Ignora chamadas durante outra viagem.
+func travel_to(scene_path: String, portal: String = "", notices: Array = []) -> void:
+	if _traveling or not ResourceLoader.exists(scene_path):
+		return
+	_traveling = true
+	var state := _player_state()
+	state.erase("x")
+	state.erase("y")
+	state["scene"] = scene_path
+	var tween := create_tween()
+	tween.tween_property(_fade, "color:a", 1.0, FADE_TIME)
+	await tween.finished
+	pending_player = state
+	pending_portal = portal
+	pending_notices = notices
+	get_tree().paused = false
+	get_tree().change_scene_to_file(scene_path)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_traveling = false
+	_dirty_left = AUTOSAVE_DELAY
+	tween = create_tween()
+	tween.tween_property(_fade, "color:a", 0.0, FADE_TIME)
+
+
+func is_traveling() -> bool:
+	return _traveling
+
+
 ## Para fases abertas direto (sem a tela inicial): carrega o personagem jogado por último.
 ## Sem nenhum personagem salvo, joga com um personagem temporário (não salva).
 func ensure_character() -> void:
@@ -238,6 +290,7 @@ func save_game() -> bool:
 		"saved_at": Time.get_datetime_string_from_system(),
 		"progress": PlayerStats.to_dict(),
 		"inventory": Inventory.to_dict(),
+		"quests": Quests.to_dict(),
 		"player": _player_state(),
 	}
 	# Grava num temporário e troca: uma queda no meio não corrompe o save anterior.
@@ -273,6 +326,7 @@ func load_game() -> bool:
 	_applying = true
 	PlayerStats.from_dict(data.get("progress", {}))
 	Inventory.from_dict(data.get("inventory", {}), find_item)
+	Quests.from_dict(data.get("quests", {}) if data.get("quests") is Dictionary else {})
 	pending_player = data.get("player", {})
 	_applying = false
 	_dirty_left = -1.0
@@ -290,7 +344,10 @@ func _unload() -> void:
 	_applying = true
 	PlayerStats.reset()
 	Inventory.reset()
+	Quests.reset()
 	pending_player = {}
+	pending_portal = ""
+	pending_notices = []
 	active_slot = -1
 	_applying = false
 	_dirty_left = -1.0

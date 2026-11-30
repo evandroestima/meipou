@@ -186,6 +186,12 @@ func _ready() -> void:
 	mp = max_mp
 	spawn_position = global_position
 	_apply_saved_state()
+	_apply_travel.call_deferred()
+	Quests.objective_progress.connect(func(_q: QuestData, text: String) -> void:
+		DamageNumber.spawn_text(get_tree(), global_position + Vector2(0, -98), text, QUEST_TEXT, 1, 1.6))
+	Quests.quest_completed.connect(func(quest: QuestData) -> void:
+		DamageNumber.spawn_text(get_tree(), global_position + Vector2(0, -104), "MISSAO CONCLUIDA", QUEST_TEXT, 2, 2.2)
+		DamageNumber.spawn_text(get_tree(), global_position + Vector2(0, -88), quest.title.to_upper(), QUEST_TEXT, 1, 2.2))
 	PlayerStats.leveled_up.connect(_on_leveled_up)
 	PlayerStats.stats_changed.connect(_update_max_hp_mp)
 	PlayerStats.job_changed.connect(_on_job_changed)
@@ -211,10 +217,82 @@ func _apply_saved_state() -> void:
 		_restore_position.call_deferred(Vector2(float(saved.x), float(saved.y)))
 
 
+const QUEST_TEXT := Color(1.0, 0.85, 0.3)
+
+
+## Chegada por viagem (SaveGame.travel_to): nasce no portal pedido e mostra os avisos.
+## Adiado: os portais da cena podem ficar prontos depois do Player.
+func _apply_travel() -> void:
+	var portal_name := SaveGame.pending_portal
+	SaveGame.pending_portal = ""
+	if portal_name != "":
+		for node in get_tree().get_nodes_in_group(&"portals"):
+			if node.name == portal_name:
+				global_position = (node as Node2D).global_position
+				velocity = Vector2.ZERO
+				camera.reset_smoothing()
+				break
+	var notices := SaveGame.pending_notices
+	SaveGame.pending_notices = []
+	for i in notices.size():
+		DamageNumber.spawn_text(get_tree(), global_position + Vector2(0, -100 + i * 16), notices[i][0], notices[i][1],
+				2 if i == 0 else 1, 2.5)
+
+
 func _restore_position(target: Vector2) -> void:
 	if is_spot_free(target):
 		global_position = target
 		camera.reset_smoothing()
+
+
+## Bônus temporários (buffs): id -> {"stats": {propriedade: n}, "left": s, "name": texto}.
+## Usados pelos buffs de habilidade (StatBuff: Foco Arcano, Furia Ignea, Armadura de Gelo).
+## Não são salvos.
+var _buffs: Dictionary = {}
+
+signal buffs_changed
+
+
+## Liga (ou renova) um buff: soma `amount` em `stat` ("magic_attack", "weapon_attack", "defense")
+## por `duration` s. `extra` = outros atributos do mesmo buff, {propriedade: n} (n pode ser
+## negativo, ex.: Furia Ignea tira defesa).
+func add_buff(buff_id: StringName, label: String, stat: StringName, amount: int, duration: float,
+		extra: Dictionary = {}) -> void:
+	var stats := extra.duplicate()
+	stats[stat] = int(stats.get(stat, 0)) + amount
+	_buffs[buff_id] = {"stats": stats, "left": duration, "total": duration, "name": label}
+	buffs_changed.emit()
+
+
+func buff_total(stat: StringName) -> int:
+	var total := 0
+	for buff: Dictionary in _buffs.values():
+		total += int(buff.stats.get(stat, 0))
+	return total
+
+
+## [[nome, segundos restantes], ...] para o HUD.
+func active_buffs() -> Array:
+	return _buffs.values().map(func(b: Dictionary) -> Array: return [b.name, b.left])
+
+
+func _tick_buffs(delta: float) -> void:
+	if _buffs.is_empty():
+		return
+	for buff_id: StringName in _buffs.keys():
+		_buffs[buff_id].left -= delta
+		if _buffs[buff_id].left <= 0.0:
+			_buffs.erase(buff_id)
+			buffs_changed.emit()
+
+
+## Maestria (fração do dano máximo que vira o mínimo) com as passivas aprendidas.
+func current_mastery() -> float:
+	var mastery := damage_mastery
+	for skill in SkillData.all():
+		if skill.passive:
+			mastery += skill.mastery_bonus_at(skill.current_level())
+	return clampf(mastery, 0.0, 0.95)
 
 
 ## Atributo total: pontos do PlayerStats + bônus dos equipamentos. `stat` = PlayerStats.Stat.
@@ -224,7 +302,7 @@ func total_stat(stat: int) -> int:
 
 ## Defesa total dos equipamentos.
 func defense() -> int:
-	return equipment.total(&"defense")
+	return equipment.total(&"defense") + buff_total(&"defense")
 
 
 func _job_bonus(hp_bonus: bool) -> int:
@@ -339,6 +417,7 @@ func _on_job_changed(job: JobData) -> void:
 
 func _physics_process(delta: float) -> void:
 	_grab_cooldown_left = maxf(_grab_cooldown_left - delta, 0.0)
+	_tick_buffs(delta)
 	_attack_left = maxf(_attack_left - delta, 0.0)
 	_hurt_left = maxf(_hurt_left - delta, 0.0)
 	_invincible_left = maxf(_invincible_left - delta, 0.0)
@@ -460,19 +539,19 @@ func _handle_horizontal(delta: float) -> void:
 
 ## Faixa de dano (mín, máx) do ataque básico: STR total + ataque dos equipamentos.
 func melee_damage_range() -> Vector2i:
-	return _damage_range(melee_base_damage + equipment.total(&"weapon_attack"), melee_damage_per_str,
+	return _damage_range(melee_base_damage + equipment.total(&"weapon_attack") + buff_total(&"weapon_attack"), melee_damage_per_str,
 			total_stat(PlayerStats.Stat.STR))
 
 
 ## Faixa de dano (mín, máx) da magia: INT total + magia dos equipamentos.
 func magic_damage_range() -> Vector2i:
-	return _damage_range(magic_base_damage + equipment.total(&"magic_attack"), magic_damage_per_int,
+	return _damage_range(magic_base_damage + equipment.total(&"magic_attack") + buff_total(&"magic_attack"), magic_damage_per_int,
 			total_stat(PlayerStats.Stat.INT))
 
 
 func _damage_range(base: int, per_point: float, stat: int) -> Vector2i:
 	var max_damage := maxi(1, roundi(base + stat * per_point))
-	var min_damage := clampi(roundi(max_damage * damage_mastery), 1, max_damage)
+	var min_damage := clampi(roundi(max_damage * current_mastery()), 1, max_damage)
 	return Vector2i(min_damage, max_damage)
 
 
@@ -513,9 +592,15 @@ func _hit_monsters() -> void:
 		targets[i].take_damage(roll_damage(melee_damage_range()), global_position.x)
 
 
-## Chamado pelos monstros. `source_x` é a posição x de quem causou o dano (define o knockback).
-func take_damage(amount: int, source_x: float) -> void:
+## Chamado pelos monstros. `source_x` é a posição x de quem causou o dano (define o knockback);
+## `source_level` é o nível do monstro (esquiva pela DEX, ver Combat). Esquivar mostra "MISS"
+## e dá uma janela curta sem dano (o dano de contato é checado a cada quadro).
+func take_damage(amount: int, source_x: float, source_level: int = 1) -> void:
 	if _invincible_left > 0.0 or hp <= 0 or dev_invincible:
+		return
+	if Combat.roll_dodge(self, source_level):
+		DamageNumber.spawn_text(get_tree(), global_position + Vector2(0, -86), "MISS", DamageNumber.COLOR_MISS)
+		_invincible_left = invincible_time * 0.5
 		return
 	amount = maxi(1, amount - floori(defense() * defense_factor))
 	if _shield != null and is_instance_valid(_shield) and _shield.is_active():
@@ -564,9 +649,18 @@ func _die() -> void:
 	hp_changed.emit(hp, max_hp)
 	mp = roundi(max_mp * respawn_mp_ratio)
 	mp_changed.emit(mp, max_mp)
-	DamageNumber.spawn_text(get_tree(), spawn_position + Vector2(0, -100), "VOCE MORREU", DamageNumber.COLOR_TO_PLAYER, 2, 2.5)
+	var notices := [["VOCE MORREU", DamageNumber.COLOR_TO_PLAYER]]
 	if lost > 0:
-		DamageNumber.spawn_text(get_tree(), spawn_position + Vector2(0, -84), "-%d EXP" % lost, DamageNumber.COLOR_EXP, 1, 2.5)
+		notices.append(["-%d EXP" % lost, DamageNumber.COLOR_EXP])
+	# Mapa com cidade de retorno (main.gd `return_scene`): renasce lá, como no MapleStory.
+	var level := get_tree().current_scene
+	var return_scene: String = str(level.get("return_scene")) if level != null and level.get("return_scene") != null else ""
+	if return_scene != "" and return_scene != level.scene_file_path:
+		SaveGame.travel_to(return_scene, str(level.get("return_portal")), notices)
+	else:
+		for i in notices.size():
+			DamageNumber.spawn_text(get_tree(), spawn_position + Vector2(0, -100 + i * 16), notices[i][0], notices[i][1],
+					2 if i == 0 else 1, 2.5)
 	_attack_left = 0.0
 	_cancel_cast()
 	_hurt_left = 0.0
@@ -653,6 +747,8 @@ func skill_lock(skill: SkillData) -> String:
 		return "APRENDA: " + Settings.short_key_label(&"skill_window", 6)
 	if not skill.is_implemented():
 		return "EM BREVE"
+	if skill.passive:
+		return "PASSIVA"
 	return ""
 
 

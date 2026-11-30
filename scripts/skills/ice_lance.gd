@@ -1,7 +1,8 @@
 class_name IceLance
 extends SkillProjectile
-## Lança de Gelo: dano no primeiro monstro e o congela por `freeze_time` segundos
-## (parado, sem dano de contato, com o gelo de `frozen_frames` em volta).
+## Lança de Gelo: dano no monstro e o congela por `freeze_time` segundos (parado, sem dano de
+## contato, com o gelo de `frozen_frames` em volta). Com `max_hits` > 1 (Estilhaço Glacial)
+## atravessa e congela vários.
 
 @export var freeze_time: float = 3.0
 ## Animação "frozen" mostrada no monstro enquanto congelado.
@@ -21,4 +22,5 @@ func _on_hit_monster(monster: Monster) -> void:
 		monster.take_damage(roll_damage(), global_position.x - direction * 10.0)
 		if monster.state != Monster.State.DEAD:
 			monster.freeze(freeze_time * _level_scale, frozen_frames)
-	queue_free()
+	if is_spent():
+		queue_free()

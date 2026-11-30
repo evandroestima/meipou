@@ -9,6 +9,10 @@ const COLOR_EXP := Color(0.55, 0.9, 1.0)
 const COLOR_LEVEL_UP := Color(1.0, 0.9, 0.3)
 const COLOR_SHIELD := Color(0.6, 0.85, 1.0)
 const COLOR_HEAL := Color(0.45, 1.0, 0.45)
+## Crítico: maior e avermelhado.
+const COLOR_CRIT := Color(1.0, 0.42, 0.25)
+## "MISS" (erro do jogador ou esquiva).
+const COLOR_MISS := Color(0.85, 0.85, 0.95)
 const OUTLINE := Color(0.12, 0.08, 0.14)
 const RISE_SPEED := 26.0
 
@@ -22,6 +26,11 @@ var _age: float = 0.0
 
 static func spawn(tree: SceneTree, at: Vector2, amount: int, text_color: Color) -> void:
 	spawn_text(tree, at + Vector2(randf_range(-3.0, 3.0), 0.0), str(amount), text_color)
+
+
+## Número de crítico: maior, com outra cor e subindo mais devagar.
+static func spawn_crit(tree: SceneTree, at: Vector2, amount: int) -> void:
+	spawn_text(tree, at + Vector2(randf_range(-3.0, 3.0), -4.0), str(amount), COLOR_CRIT, 3, 1.1)
 
 
 static func spawn_text(tree: SceneTree, at: Vector2, label: String, text_color: Color,

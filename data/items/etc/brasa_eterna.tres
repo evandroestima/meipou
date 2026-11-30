@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/brasa_eterna.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"brasa_eterna"
+display_name = "Brasa Eterna"
+description = "Brasa que nunca apaga, deixada por um espirito de brasa. Item da prova das chamas."
+icon = ExtResource("2_icon")
+category = 2
+max_stack = 100

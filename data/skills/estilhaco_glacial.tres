@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/skills/estilhaco_glacial.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/skills/ice_shard.tscn" id="3_effect"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"estilhaco_glacial"
+display_name = "Estilhaco Glacial"
+description = "Estilhaco de gelo que atravessa ate 4 inimigos e congela cada um."
+icon = ExtResource("2_icon")
+job = &"criomante"
+min_level = 20
+max_level = 10
+effect_scene = ExtResource("3_effect")
+element = &"ice"
+mp_cost = 18
+cooldown = 3.0
+power = 1.7
+power_per_level = 0.1
+mp_cost_per_level = 0.6
+cooldown_per_level = -0.1
+effect_per_level = 0.08

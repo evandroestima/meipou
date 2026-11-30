@@ -152,6 +152,8 @@ func job_requirement_problem(target: JobData) -> String:
 		return "LV %d" % target.required_level
 	if target.required_stat_value > 0 and get_stat(target.required_stat) < target.required_stat_value:
 		return "%s %d" % [STAT_NAMES[target.required_stat], target.required_stat_value]
+	if target.required_quest != null and Quests.status(target.required_quest) != Quests.Status.DONE:
+		return "MISSAO"
 	return ""
 
 

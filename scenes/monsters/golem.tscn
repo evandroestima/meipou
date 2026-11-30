@@ -1,0 +1,110 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://scripts/monsters/boss_monster.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monsters/golem.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/drop_entry.gd" id="3_drop"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="4_itemdata"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/golem_rock.tscn" id="5_rock"]
+[ext_resource type="Resource" path="res://data/equipment/chapeu_pontudo_azul.tres" id="10_chapeu_pontudo_azul"]
+[ext_resource type="Resource" path="res://data/equipment/boina_purpura.tres" id="11_boina_purpura"]
+[ext_resource type="Resource" path="res://data/equipment/capa_curta_vermelha.tres" id="12_capa_curta_vermelha"]
+[ext_resource type="Resource" path="res://data/equipment/capa_longa_estrelada.tres" id="13_capa_longa_estrelada"]
+[ext_resource type="Resource" path="res://data/equipment/calca_de_linho.tres" id="14_calca_de_linho"]
+[ext_resource type="Resource" path="res://data/equipment/calca_azul_com_botas.tres" id="15_calca_azul_com_botas"]
+[ext_resource type="Resource" path="res://data/equipment/tunica_de_aprendiz.tres" id="16_tunica_de_aprendiz"]
+[ext_resource type="Resource" path="res://data/equipment/robe_do_sabio.tres" id="17_robe_do_sabio"]
+[ext_resource type="Resource" path="res://data/equipment/cajado_de_madeira.tres" id="18_cajado_de_madeira"]
+[ext_resource type="Resource" path="res://data/equipment/varinha_estelar.tres" id="19_varinha_estelar"]
+[ext_resource type="Resource" path="res://data/items/etc/nucleo_de_musgo.tres" id="30_nucleo"]
+[ext_resource type="Resource" path="res://data/items/use/pocao_laranja.tres" id="31_pocao_laranja"]
+[ext_resource type="Resource" path="res://data/items/use/pocao_azul.tres" id="32_pocao_azul"]
+
+[sub_resource type="Resource" id="Resource_coins"]
+script = ExtResource("3_drop")
+chance = 1.0
+amount_min = 250
+amount_max = 500
+
+[sub_resource type="Resource" id="Resource_core"]
+script = ExtResource("3_drop")
+kind = 1
+chance = 1.0
+amount_min = 1
+amount_max = 1
+items = Array[ExtResource("4_itemdata")]([ExtResource("30_nucleo")])
+
+[sub_resource type="Resource" id="Resource_potions"]
+script = ExtResource("3_drop")
+kind = 1
+chance = 1.0
+amount_min = 3
+amount_max = 6
+items = Array[ExtResource("4_itemdata")]([ExtResource("31_pocao_laranja"), ExtResource("32_pocao_azul")])
+
+[sub_resource type="Resource" id="Resource_equipment"]
+script = ExtResource("3_drop")
+kind = 1
+chance = 1.0
+amount_min = 1
+amount_max = 1
+items = Array[ExtResource("4_itemdata")]([ExtResource("10_chapeu_pontudo_azul"), ExtResource("13_capa_longa_estrelada"), ExtResource("15_calca_azul_com_botas"), ExtResource("17_robe_do_sabio"), ExtResource("19_varinha_estelar")])
+
+[sub_resource type="Resource" id="Resource_equipment2"]
+script = ExtResource("3_drop")
+kind = 1
+chance = 0.5
+amount_min = 1
+amount_max = 1
+items = Array[ExtResource("4_itemdata")]([ExtResource("10_chapeu_pontudo_azul"), ExtResource("11_boina_purpura"), ExtResource("12_capa_curta_vermelha"), ExtResource("13_capa_longa_estrelada"), ExtResource("14_calca_de_linho"), ExtResource("15_calca_azul_com_botas"), ExtResource("16_tunica_de_aprendiz"), ExtResource("17_robe_do_sabio"), ExtResource("18_cajado_de_madeira"), ExtResource("19_varinha_estelar")])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(40, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contact"]
+size = Vector2(44, 62)
+
+[node name="Golem" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_script")
+display_name = "GOLEM DE MUSGO"
+level = 15
+max_hp = 2400
+defense = 8
+walk_speed = 22.0
+contact_damage_min = 22
+contact_damage_max = 30
+xp_reward = 700
+drops = Array[ExtResource("3_drop")]([SubResource("Resource_coins"), SubResource("Resource_core"), SubResource("Resource_potions"), SubResource("Resource_equipment"), SubResource("Resource_equipment2")])
+super_armor = true
+freezable = false
+patrol_radius = 120.0
+aggressive = true
+aggro_range = Vector2(220, 80)
+chase_speed_scale = 1.3
+give_up_time = 6.0
+sprite_faces_left = true
+hp_bar_height = 76.0
+projectile_scene = ExtResource("5_rock")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+offset = Vector2(0, -36)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -31)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="EdgeRay" type="RayCast2D" parent="."]
+position = Vector2(22, -2)
+target_position = Vector2(0, 8)
+collision_mask = 9
+
+[node name="ContactArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea"]
+position = Vector2(0, -31)
+shape = SubResource("RectangleShape2D_contact")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_itemdata"]
+[ext_resource type="Resource" path="res://data/items/etc/fragmento_de_eco.tres" id="3_fragmento"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"prova_do_arcanista"
+title = "A prova do arcanista"
+description = "Voce ja domina o basico da magia. Para virar arcanista precisa provar que controla a energia pura. Vou abrir a Sala da Prova: derrote os ecos arcanos e traga 20 fragmentos de eco. Lembre: so pode seguir um caminho."
+progress_text = "Os fragmentos so aparecem enquanto a prova esta valendo. Quer voltar para a Sala da Prova?"
+complete_text = "20 fragmentos. Impressionante! Voce passou na prova. Agora posso te ensinar o caminho do arcanista."
+min_level = 20
+required_job = &"mago"
+required_job_exact = true
+collect_items = Array[ExtResource("2_itemdata")]([ExtResource("3_fragmento")])
+collect_counts = Array[int]([20])
+trial_scene = "res://scenes/levels/trial.tscn"
+trial_label = "ENTRAR NA SALA DA PROVA"
+reward_exp = 1200
+reward_coins = 0

@@ -1,8 +1,15 @@
 extends Node2D
-## Mapa de teste. Define os limites da câmera e as paredes invisíveis pelo tamanho do mapa.
+## Raiz de cada mapa (fase). Define os limites da câmera e as paredes invisíveis pelo tamanho
+## do mapa, liga o HUD ao Player e mostra o nome do mapa ao entrar.
 ## Aberta direto pelo editor (sem a tela inicial), carrega o último personagem jogado.
 
 @export var map_size: Vector2i = Vector2i(1600, 480)
+## Nome mostrado ao entrar e no canto do HUD (ex.: "VILA AURORA").
+@export var map_name: String = ""
+## Ao morrer aqui, renasce nesta cena (cidade), no portal `return_portal` ("" = ponto inicial).
+## Vazio = renasce no ponto inicial deste mapa.
+@export_file("*.tscn") var return_scene: String = ""
+@export var return_portal: String = ""
 
 @onready var player: Player = $Player
 
@@ -23,6 +30,10 @@ func _ready() -> void:
 	$HUD/SkillWindow.bind(player)
 	$HUD/JobWindow.bind(player)
 	$HUD/DevWindow.bind(player)
+	$HUD/BossBar.bind(player)
+	$HUD/DialogWindow.bind(player)
+	$HUD/QuestWindow.bind(player)
+	$HUD/Hud.show_map_name(map_name)
 	var cam: Camera2D = player.camera
 	cam.limit_left = 0
 	cam.limit_top = 0

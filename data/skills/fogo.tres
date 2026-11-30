@@ -11,6 +11,7 @@ region = Rect2(32, 0, 32, 32)
 [resource]
 script = ExtResource("1_script")
 id = &"fogo"
+element = &"fire"
 display_name = "Bola de Fogo"
 description = "Projetil que explode e causa dano em area."
 icon = SubResource("AtlasTexture_icon")

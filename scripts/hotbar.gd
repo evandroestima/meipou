@@ -76,6 +76,8 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 
 func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
 	var ok: bool = _player != null and data is Dictionary and data.get("type") == "skill" 			and data.get("skill") is SkillData and _slot_at(at_position) >= 0
+	if ok and (data.skill as SkillData).passive:
+		ok = false  # passivas não vão para a barra
 	_drop_hover = _slot_at(at_position) if ok else -1
 	return ok
 

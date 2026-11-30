@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
 [ext_resource type="Script" path="res://scripts/stats_window.gd" id="2_stats"]
@@ -11,6 +11,9 @@
 [ext_resource type="Script" path="res://scripts/ui/skill_window.gd" id="9_skillwin"]
 [ext_resource type="Script" path="res://scripts/ui/job_window.gd" id="10_jobwin"]
 [ext_resource type="Script" path="res://scripts/ui/dev_window.gd" id="11_devwin"]
+[ext_resource type="Script" path="res://scripts/ui/boss_bar.gd" id="12_bossbar"]
+[ext_resource type="Script" path="res://scripts/ui/dialog_window.gd" id="13_dialog"]
+[ext_resource type="Script" path="res://scripts/ui/quest_window.gd" id="14_questwin"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -35,6 +38,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_hud")
+
+[node name="BossBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("12_bossbar")
 
 [node name="Hotbar" type="Control" parent="."]
 layout_mode = 3
@@ -93,8 +106,8 @@ anchors_preset = 0
 script = ExtResource("9_skillwin")
 toggle_action = &"skill_window"
 title = "HABILIDADES"
-window_size = Vector2(230, 242)
-window_position = Vector2(270, 40)
+window_size = Vector2(270, 242)
+window_position = Vector2(250, 40)
 
 [node name="JobWindow" type="Control" parent="."]
 visible = false
@@ -114,3 +127,22 @@ toggle_action = &"dev_panel"
 title = "PAINEL DEV"
 window_size = Vector2(230, 184)
 window_position = Vector2(402, 40)
+
+[node name="QuestWindow" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("14_questwin")
+toggle_action = &"quest_window"
+title = "MISSOES"
+window_size = Vector2(200, 190)
+window_position = Vector2(424, 48)
+
+[node name="DialogWindow" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("13_dialog")
+title = "NPC"
+window_size = Vector2(300, 176)
+window_position = Vector2(170, 56)

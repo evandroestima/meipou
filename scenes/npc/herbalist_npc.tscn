@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/herborista.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="3_questdata"]
+[ext_resource type="Resource" path="res://data/quests/folhas_para_cha.tres" id="4_folhas_para_cha"]
+[ext_resource type="Resource" path="res://data/quests/gosma_medicinal.tres" id="5_gosma_medicinal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_click"]
+size = Vector2(28, 62)
+
+[node name="HerbalistNpc" type="Node2D"]
+script = ExtResource("1_script")
+npc_name = "HERBORISTA LUA"
+quests = Array[ExtResource("3_questdata")]([ExtResource("4_folhas_para_cha"), ExtResource("5_gosma_medicinal")])
+greeting = "Bem-vindo a Vila Aurora! Eu cuido das ervas e das pocoes daqui. Sempre preciso de ingredientes do campo."
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+offset = Vector2(0, -32)
+
+[node name="ClickArea" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+position = Vector2(0, -31)
+shape = SubResource("RectangleShape2D_click")

@@ -2,7 +2,8 @@ class_name PixelFont
 extends RefCounted
 ## Fonte bitmap de 5 px de altura desenhada com retângulos, para textos nítidos em pixel art.
 ## A maioria dos glifos tem 3 px de largura; M, W e Z têm 5 e N tem 4 (largura = tamanho / 5).
-## Suporta dígitos, A–Z (maiúsculas, sem acento) e os símbolos / % . + - : e espaço.
+## Suporta dígitos, A–Z (maiúsculas, sem acento) e os símbolos / % . , + - : ! ? e espaço.
+## wrap() quebra um texto em linhas que cabem numa largura.
 ## Letras minúsculas são convertidas para maiúsculas.
 
 ## Largura padrão (glifos de 15 caracteres).
@@ -52,6 +53,9 @@ const GLYPHS := {
 	"-": "000000111000000",
 	":": "000010000010000",
 	" ": "000000000000000",
+	"!": "11101",
+	"?": "111001011000010",
+	",": "00011",
 }
 
 
@@ -62,6 +66,22 @@ static func text_width(text: String, px: int = 1) -> int:
 	for ch in text.to_upper():
 		w += _glyph_width(_glyph(ch)) + 1
 	return (w - 1) * px
+
+
+## Quebra `text` em linhas de no máximo `max_width` px (quebra nos espaços; "\n" força linha).
+static func wrap(text: String, max_width: int, px: int = 1) -> PackedStringArray:
+	var lines: PackedStringArray = []
+	for paragraph in text.split("\n"):
+		var line := ""
+		for word in paragraph.split(" ", false):
+			var candidate := word if line == "" else line + " " + word
+			if line != "" and text_width(candidate, px) > max_width:
+				lines.append(line)
+				line = word
+			else:
+				line = candidate
+		lines.append(line)
+	return lines
 
 
 static func _glyph(ch: String) -> String:

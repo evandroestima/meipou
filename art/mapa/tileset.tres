@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://art/mapa/tileset.png" id="1_k7dmr"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lf5ei"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k7dmr"]
 texture = ExtResource("1_k7dmr")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -59,4 +59,4 @@ physics_layer_1/collision_layer = 8
 physics_layer_1/collision_mask = 0
 custom_data_layer_0/name = "climbable"
 custom_data_layer_0/type = 2
-sources/0 = SubResource("TileSetAtlasSource_lf5ei")
+sources/0 = SubResource("TileSetAtlasSource_k7dmr")

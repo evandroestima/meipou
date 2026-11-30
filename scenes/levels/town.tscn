@@ -1,0 +1,149 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_gk2m4"]
+[ext_resource type="Texture2D" path="res://art/mapa/fundo_1_ceu.png" id="2_ody0i"]
+[ext_resource type="Texture2D" path="res://art/mapa/fundo_2_montanhas.png" id="3_sy168"]
+[ext_resource type="Texture2D" path="res://art/mapa/fundo_3_floresta.png" id="4_ycpv2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/casa_azul.png" id="5_fi7ac"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/poste.png" id="6_mgvcb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/poco.png" id="7_8c6wy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/casa_vermelha.png" id="8_mjjh3"]
+[ext_resource type="Texture2D" path="res://art/mapa/decoracao/arvore.png" id="9_yugjs"]
+[ext_resource type="Texture2D" path="res://art/mapa/decoracao/arbusto.png" id="10_00x2o"]
+[ext_resource type="Texture2D" path="res://art/mapa/decoracao/cerca.png" id="11_qyvf3"]
+[ext_resource type="TileSet" path="res://art/mapa/tileset.tres" id="12_r3vyx"]
+[ext_resource type="Script" path="res://scripts/level/climbable_tiles.gd" id="13_x7ifl"]
+[ext_resource type="PackedScene" path="res://scenes/npc/job_npc.tscn" id="14_hng26"]
+[ext_resource type="PackedScene" path="res://scenes/npc/shop_npc.tscn" id="15_mmfyj"]
+[ext_resource type="PackedScene" path="res://scenes/npc/herbalist_npc.tscn" id="16_1o5bq"]
+[ext_resource type="PackedScene" path="res://scenes/npc/guard_npc.tscn" id="17_arfx0"]
+[ext_resource type="PackedScene" path="res://scenes/level/portal.tscn" id="18_jg7vi"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="19_nwv3s"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="20_1onll"]
+[ext_resource type="Script" path="res://scripts/level/spawn_point.gd" id="21_spawnpoint"]
+
+[node name="Town" type="Node2D" unique_id=137024374]
+script = ExtResource("1_gk2m4")
+map_size = Vector2i(1120, 480)
+map_name = "VILA AURORA"
+
+[node name="Backgrounds" type="Node2D" parent="." unique_id=1355055194]
+
+[node name="Fundo1Ceu" type="Parallax2D" parent="Backgrounds" unique_id=250916785]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(960, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Fundo1Ceu" unique_id=1088495360]
+position = Vector2(0, -150)
+texture = ExtResource("2_ody0i")
+centered = false
+
+[node name="Fundo2Montanhas" type="Parallax2D" parent="Backgrounds" unique_id=1412730604]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(960, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Fundo2Montanhas" unique_id=1771495637]
+position = Vector2(0, -120)
+texture = ExtResource("3_sy168")
+centered = false
+
+[node name="Fundo3Floresta" type="Parallax2D" parent="Backgrounds" unique_id=35069867]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(960, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Fundo3Floresta" unique_id=671442892]
+position = Vector2(0, -90)
+texture = ExtResource("4_ycpv2")
+centered = false
+
+[node name="Decoration" type="Node2D" parent="." unique_id=1378166487]
+
+[node name="CasaAzul1" type="Sprite2D" parent="Decoration" unique_id=1734378963]
+position = Vector2(120, 336)
+texture = ExtResource("5_fi7ac")
+centered = false
+
+[node name="Poste1" type="Sprite2D" parent="Decoration" unique_id=9706518]
+position = Vector2(268, 368)
+texture = ExtResource("6_mgvcb")
+centered = false
+
+[node name="Poco1" type="Sprite2D" parent="Decoration" unique_id=1758877048]
+position = Vector2(380, 384)
+texture = ExtResource("7_8c6wy")
+centered = false
+
+[node name="CasaVermelha1" type="Sprite2D" parent="Decoration" unique_id=804818316]
+position = Vector2(560, 336)
+texture = ExtResource("8_mjjh3")
+centered = false
+
+[node name="Poste2" type="Sprite2D" parent="Decoration" unique_id=1707910080]
+position = Vector2(700, 368)
+texture = ExtResource("6_mgvcb")
+centered = false
+
+[node name="Arvore1" type="Sprite2D" parent="Decoration" unique_id=912109045]
+position = Vector2(760, 298)
+texture = ExtResource("9_yugjs")
+centered = false
+
+[node name="Arbusto1" type="Sprite2D" parent="Decoration" unique_id=1406875222]
+position = Vector2(880, 408)
+texture = ExtResource("10_00x2o")
+centered = false
+
+[node name="Cerca1" type="Sprite2D" parent="Decoration" unique_id=194530409]
+position = Vector2(1000, 408)
+texture = ExtResource("11_qyvf3")
+centered = false
+
+[node name="Cerca2" type="Sprite2D" parent="Decoration" unique_id=230850757]
+position = Vector2(1032, 408)
+texture = ExtResource("11_qyvf3")
+centered = false
+
+[node name="Climbables" type="TileMapLayer" parent="." unique_id=1281122247]
+tile_set = ExtResource("12_r3vyx")
+script = ExtResource("13_x7ifl")
+surface_layers = Array[NodePath]([NodePath("../Ground"), NodePath("../Platforms")])
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=2108907105]
+tile_map_data = PackedByteArray("AAAAABsAAAACAAAAAAAAABwAAAABAAEAAAAAAB0AAAABAAIAAAABABsAAAABAAAAAAABABwAAAABAAEAAAABAB0AAAABAAIAAAACABsAAAABAAAAAAACABwAAAABAAEAAAACAB0AAAABAAIAAAADABsAAAABAAAAAAADABwAAAACAAEAAAADAB0AAAABAAIAAAAEABsAAAABAAAAAAAEABwAAAABAAEAAAAEAB0AAAABAAIAAAAFABsAAAABAAAAAAAFABwAAAABAAEAAAAFAB0AAAABAAIAAAAGABsAAAABAAAAAAAGABwAAAABAAEAAAAGAB0AAAABAAIAAAAHABsAAAABAAAAAAAHABwAAAABAAEAAAAHAB0AAAABAAIAAAAIABsAAAABAAAAAAAIABwAAAABAAEAAAAIAB0AAAABAAIAAAAJABsAAAACAAAAAAAJABwAAAABAAEAAAAJAB0AAAABAAIAAAAKABsAAAABAAAAAAAKABwAAAABAAEAAAAKAB0AAAABAAIAAAALABsAAAABAAAAAAALABwAAAABAAEAAAALAB0AAAABAAIAAAAMABsAAAABAAAAAAAMABwAAAABAAEAAAAMAB0AAAABAAIAAAANABsAAAABAAAAAAANABwAAAABAAEAAAANAB0AAAABAAIAAAAOABsAAAABAAAAAAAOABwAAAACAAEAAAAOAB0AAAABAAIAAAAPABsAAAABAAAAAAAPABwAAAABAAEAAAAPAB0AAAABAAIAAAAQABsAAAABAAAAAAAQABwAAAABAAEAAAAQAB0AAAABAAIAAAARABsAAAABAAAAAAARABwAAAABAAEAAAARAB0AAAABAAIAAAASABsAAAACAAAAAAASABwAAAABAAEAAAASAB0AAAABAAIAAAATABsAAAABAAAAAAATABwAAAABAAEAAAATAB0AAAABAAIAAAAUABsAAAABAAAAAAAUABwAAAABAAEAAAAUAB0AAAABAAIAAAAVABsAAAABAAAAAAAVABwAAAABAAEAAAAVAB0AAAABAAIAAAAWABsAAAABAAAAAAAWABwAAAABAAEAAAAWAB0AAAABAAIAAAAXABsAAAABAAAAAAAXABwAAAABAAEAAAAXAB0AAAABAAIAAAAYABsAAAABAAAAAAAYABwAAAABAAEAAAAYAB0AAAABAAIAAAAZABsAAAABAAAAAAAZABwAAAACAAEAAAAZAB0AAAABAAIAAAAaABsAAAABAAAAAAAaABwAAAABAAEAAAAaAB0AAAABAAIAAAAbABsAAAACAAAAAAAbABwAAAABAAEAAAAbAB0AAAABAAIAAAAcABsAAAABAAAAAAAcABwAAAABAAEAAAAcAB0AAAABAAIAAAAdABsAAAABAAAAAAAdABwAAAABAAEAAAAdAB0AAAABAAIAAAAeABsAAAABAAAAAAAeABwAAAABAAEAAAAeAB0AAAABAAIAAAAfABsAAAABAAAAAAAfABwAAAABAAEAAAAfAB0AAAABAAIAAAAgABsAAAABAAAAAAAgABwAAAABAAEAAAAgAB0AAAABAAIAAAAhABsAAAABAAAAAAAhABwAAAABAAEAAAAhAB0AAAABAAIAAAAiABsAAAABAAAAAAAiABwAAAABAAEAAAAiAB0AAAABAAIAAAAjABsAAAABAAAAAAAjABwAAAABAAEAAAAjAB0AAAABAAIAAAAkABsAAAACAAAAAAAkABwAAAACAAEAAAAkAB0AAAABAAIAAAAlABsAAAABAAAAAAAlABwAAAABAAEAAAAlAB0AAAABAAIAAAAmABsAAAABAAAAAAAmABwAAAABAAEAAAAmAB0AAAABAAIAAAAnABsAAAABAAAAAAAnABwAAAABAAEAAAAnAB0AAAABAAIAAAAoABsAAAABAAAAAAAoABwAAAABAAEAAAAoAB0AAAABAAIAAAApABsAAAABAAAAAAApABwAAAABAAEAAAApAB0AAAABAAIAAAAqABsAAAABAAAAAAAqABwAAAABAAEAAAAqAB0AAAABAAIAAAArABsAAAABAAAAAAArABwAAAABAAEAAAArAB0AAAABAAIAAAAsABsAAAABAAAAAAAsABwAAAABAAEAAAAsAB0AAAABAAIAAAAtABsAAAACAAAAAAAtABwAAAABAAEAAAAtAB0AAAABAAIAAAAuABsAAAABAAAAAAAuABwAAAABAAEAAAAuAB0AAAABAAIAAAAvABsAAAABAAAAAAAvABwAAAACAAEAAAAvAB0AAAABAAIAAAAwABsAAAABAAAAAAAwABwAAAABAAEAAAAwAB0AAAABAAIAAAAxABsAAAABAAAAAAAxABwAAAABAAEAAAAxAB0AAAABAAIAAAAyABsAAAABAAAAAAAyABwAAAABAAEAAAAyAB0AAAABAAIAAAAzABsAAAABAAAAAAAzABwAAAABAAEAAAAzAB0AAAABAAIAAAA0ABsAAAABAAAAAAA0ABwAAAABAAEAAAA0AB0AAAABAAIAAAA1ABsAAAABAAAAAAA1ABwAAAABAAEAAAA1AB0AAAABAAIAAAA2ABsAAAACAAAAAAA2ABwAAAABAAEAAAA2AB0AAAABAAIAAAA3ABsAAAABAAAAAAA3ABwAAAABAAEAAAA3AB0AAAABAAIAAAA4ABsAAAABAAAAAAA4ABwAAAABAAEAAAA4AB0AAAABAAIAAAA5ABsAAAABAAAAAAA5ABwAAAABAAEAAAA5AB0AAAABAAIAAAA6ABsAAAABAAAAAAA6ABwAAAACAAEAAAA6AB0AAAABAAIAAAA7ABsAAAABAAAAAAA7ABwAAAABAAEAAAA7AB0AAAABAAIAAAA8ABsAAAABAAAAAAA8ABwAAAABAAEAAAA8AB0AAAABAAIAAAA9ABsAAAABAAAAAAA9ABwAAAABAAEAAAA9AB0AAAABAAIAAAA+ABsAAAABAAAAAAA+ABwAAAABAAEAAAA+AB0AAAABAAIAAAA/ABsAAAACAAAAAAA/ABwAAAABAAEAAAA/AB0AAAABAAIAAABAABsAAAABAAAAAABAABwAAAABAAEAAABAAB0AAAABAAIAAABBABsAAAABAAAAAABBABwAAAABAAEAAABBAB0AAAABAAIAAABCABsAAAABAAAAAABCABwAAAABAAEAAABCAB0AAAABAAIAAABDABsAAAABAAAAAABDABwAAAABAAEAAABDAB0AAAABAAIAAABEABsAAAABAAAAAABEABwAAAABAAEAAABEAB0AAAABAAIAAABFABsAAAABAAAAAABFABwAAAACAAEAAABFAB0AAAABAAIAAAA=")
+tile_set = ExtResource("12_r3vyx")
+
+[node name="Platforms" type="TileMapLayer" parent="." unique_id=1345888455]
+tile_set = ExtResource("12_r3vyx")
+
+[node name="DecorTiles" type="TileMapLayer" parent="." unique_id=1187380830]
+tile_map_data = PackedByteArray("AAACABoAAAAGAAIAAAAJABoAAAAEAAIAAAARABoAAAAFAAIAAAAhABoAAAAEAAIAAAAsABoAAAADAAIAAAA0ABoAAAAGAAIAAAA6ABoAAAAFAAIAAABCABoAAAAEAAIAAAA=")
+tile_set = ExtResource("12_r3vyx")
+
+[node name="Monsters" type="Node2D" parent="." unique_id=571596784]
+
+[node name="MestraIria" parent="." unique_id=446923413 instance=ExtResource("14_hng26")]
+position = Vector2(196, 432)
+
+[node name="Mercador" parent="." unique_id=1234364297 instance=ExtResource("15_mmfyj")]
+position = Vector2(460, 432)
+
+[node name="HerboristaLua" parent="." unique_id=1871328462 instance=ExtResource("16_1o5bq")]
+position = Vector2(620, 432)
+
+[node name="GuardaBreno" parent="." unique_id=1651214476 instance=ExtResource("17_arfx0")]
+position = Vector2(950, 432)
+
+[node name="PortalCampo" parent="." unique_id=2105463873 instance=ExtResource("18_jg7vi")]
+position = Vector2(1092, 432)
+target_scene = "res://scenes/levels/test_level.tscn"
+target_portal = "PortalVila"
+label = "CAMPO DO MUSGO"
+
+[node name="ChegadaProva" type="Marker2D" parent="."]
+position = Vector2(228, 432)
+script = ExtResource("21_spawnpoint")
+
+[node name="Player" parent="." unique_id=79237026 instance=ExtResource("19_nwv3s")]
+position = Vector2(72, 432)
+
+[node name="HUD" parent="." unique_id=1518703470 instance=ExtResource("20_1onll")]

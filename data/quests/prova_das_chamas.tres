@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_itemdata"]
+[ext_resource type="Resource" path="res://data/items/etc/brasa_eterna.tres" id="3_item"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"prova_das_chamas"
+title = "A prova das chamas"
+description = "O fogo obedece a quem nao tem medo dele. Na Sala das Chamas vivem espiritos de brasa: derrote-os e traga 20 brasas eternas. Lembre: so pode seguir um caminho."
+progress_text = "As brasas so aparecem enquanto a prova esta valendo. Quer voltar para a Sala das Chamas?"
+complete_text = "20 brasas eternas, e voce nem se queimou. Esta pronto para virar piromante."
+min_level = 20
+required_job = &"mago"
+required_job_exact = true
+collect_items = Array[ExtResource("2_itemdata")]([ExtResource("3_item")])
+collect_counts = Array[int]([20])
+trial_scene = "res://scenes/levels/trial_fire.tscn"
+trial_label = "ENTRAR NA SALA DAS CHAMAS"
+reward_exp = 1200
+reward_coins = 0

@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/stat_buff.gd" id="1_script"]
+
+[node name="IceArmor" type="Node2D"]
+script = ExtResource("1_script")
+buff_id = &"armadura_de_gelo"
+buff_label = "ARMADURA DE GELO"
+stat = &"defense"
+base_bonus = 15
+extra_stats = {
+&"magic_attack": 5
+}
+duration = 60.0
+ring_color = Color(0.55, 0.85, 1, 1)

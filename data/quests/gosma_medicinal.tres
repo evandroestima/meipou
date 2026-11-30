@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_itemdata"]
+[ext_resource type="Resource" path="res://data/quests/folhas_para_cha.tres" id="9_required"]
+[ext_resource type="Resource" path="res://data/items/etc/gosma_de_slime.tres" id="4_gosma_de_slime"]
+[ext_resource type="Resource" path="res://data/items/use/pocao_laranja.tres" id="5_pocao_laranja"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"gosma_medicinal"
+title = "Gosma medicinal"
+description = "Descobri que a gosma de slime engrossa as pocoes. Traga 10 gosmas e eu te preparo algo mais forte."
+progress_text = "Lembre: 10 gosmas de slime."
+complete_text = "Perfeito! Pocoes laranjas fresquinhas para voce."
+min_level = 3
+required_quest = ExtResource("9_required")
+collect_items = Array[ExtResource("2_itemdata")]([ExtResource("4_gosma_de_slime")])
+collect_counts = Array[int]([10])
+reward_exp = 150
+reward_coins = 120
+reward_items = Array[ExtResource("2_itemdata")]([ExtResource("5_pocao_laranja")])
+reward_counts = Array[int]([5])

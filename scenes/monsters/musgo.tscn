@@ -53,6 +53,8 @@ size = Vector2(12, 9)
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_script")
+display_name = "MUSGO"
+level = 1
 drops = Array[ExtResource("3_drop")]([SubResource("Resource_coins"), SubResource("Resource_etc"), SubResource("Resource_potion"), SubResource("Resource_equipment")])
 
 [node name="Sprite" type="Sprite2D" parent="."]

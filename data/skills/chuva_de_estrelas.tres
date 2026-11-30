@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/skills/chuva_de_estrelas.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/skills/star_rain.tscn" id="3_effect"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"chuva_de_estrelas"
+element = &"arcane"
+display_name = "Chuva de Estrelas"
+description = "Estrelas caem a frente e acertam ate 6 inimigos 3 vezes cada."
+icon = ExtResource("2_icon")
+job = &"arcanista"
+min_level = 22
+max_level = 10
+effect_scene = ExtResource("3_effect")
+mp_cost = 30
+cooldown = 8.0
+power = 0.9
+power_per_level = 0.08
+mp_cost_per_level = 1.0
+cooldown_per_level = -0.3
+effect_per_level = 0.04

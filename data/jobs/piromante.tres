@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="JobData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/jobs/job_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/jobs/mago.tres" id="2_parent"]
+[ext_resource type="Resource" path="res://data/quests/prova_das_chamas.tres" id="3_quest"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"piromante"
+display_name = "Piromante"
+description = "Fogo puro: explosoes enormes e chamas que queimam."
+parent = ExtResource("2_parent")
+required_level = 20
+required_stat = 2
+required_stat_value = 60
+required_quest = ExtResource("3_quest")
+bonus_max_hp = 15
+bonus_max_mp = 70
+bonus_sp = 1

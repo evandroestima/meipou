@@ -1,13 +1,16 @@
 extends GameWindow
-## Janela de habilidades (ação `skill_window`, padrão K): uma aba por classe (JobData), as
-## habilidades da aba (SkillData.job) com nível atual/máximo e os números do nível.
+## Janela de habilidades (ação `skill_window`, padrão K): uma aba por classe (JobData) da
+## linhagem do personagem e das classes que vêm depois da atual (para ver as habilidades de cada
+## caminho antes de escolher); as habilidades da aba (SkillData.job) com nível atual/máximo e os
+## números do nível. A largura de cada aba acompanha o nome.
 ## - "+" gasta 1 SP (Shift+clique: o máximo possível); só aparece se puder aprender.
 ## - Arraste o ícone de uma habilidade aprendida para a hotbar (Hotbar aceita {"type": "skill"}).
 ## Chame bind(player) uma vez.
 
 const MARGIN := 8
 const TABS_Y := 18
-const TAB_W := 50
+const TAB_PAD := 8
+const TAB_GAP := 2
 const LIST_Y := 34
 const ROW_H := 34
 const PLUS_SIZE := 11
@@ -40,18 +43,24 @@ func _gui_input(event: InputEvent) -> void:
 	super._gui_input(event)
 
 
-## Todas as classes, das iniciais para as avançadas (uma aba cada).
+## Abas: a linhagem da classe atual (da inicial até ela) e as classes seguintes.
 func _tabs() -> Array[JobData]:
-	var jobs := JobData.all().duplicate()
-	jobs.sort_custom(func(a: JobData, b: JobData) -> bool:
-		var da := a.lineage().size()
-		var db := b.lineage().size()
-		return da < db or (da == db and String(a.id) < String(b.id)))
+	var current := PlayerStats.job_data()
+	if current == null:
+		return [] as Array[JobData]
+	var jobs := current.lineage()
+	var next := current.next_jobs()
+	next.sort_custom(func(a: JobData, b: JobData) -> bool: return String(a.id) < String(b.id))
+	jobs.append_array(next)
 	return jobs
 
 
 func _tab_rect(index: int) -> Rect2:
-	return Rect2(MARGIN + index * (TAB_W + 2), TABS_Y, TAB_W, 11)
+	var tabs := _tabs()
+	var x := float(MARGIN)
+	for i in index:
+		x += PixelFont.text_width(tabs[i].display_name.to_upper()) + TAB_PAD + TAB_GAP
+	return Rect2(x, TABS_Y, PixelFont.text_width(tabs[index].display_name.to_upper()) + TAB_PAD, 11)
 
 
 func _skills() -> Array[SkillData]:
@@ -116,6 +125,8 @@ func _tooltip_lines(index: int) -> Array:
 		lines.append(["PROXIMO %d: %s" % [level + 1, skill.level_summary(level + 1)], DIM])
 	if not skill.is_implemented():
 		lines.append(["EM BREVE", WARN])
+	elif skill.passive:
+		lines.append(["PASSIVA: VALE SEMPRE", WARN])
 	elif level > 0:
 		lines.append(["ARRASTE PARA A BARRA", WARN])
 	return lines
@@ -127,7 +138,7 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	if index < 0:
 		return null
 	var skill := _skills()[index]
-	if skill.current_level() <= 0:
+	if skill.current_level() <= 0 or skill.passive:
 		return null
 	var preview := TextureRect.new()
 	preview.texture = skill.icon

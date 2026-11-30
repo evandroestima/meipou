@@ -15,6 +15,13 @@ enum Kind { COINS, ITEM }
 @export var amount_max: int = 1
 ## Itens possíveis (Kind.ITEM).
 @export var items: Array[ItemData] = []
+## Só cai com esta missão em andamento (itens de missão). null = sempre pode cair.
+@export var required_quest: QuestData
+
+
+## Pode cair agora? (missão exigida em andamento)
+func is_active() -> bool:
+	return required_quest == null or Quests.status(required_quest) == Quests.Status.ACTIVE
 
 
 func roll_amount() -> int:

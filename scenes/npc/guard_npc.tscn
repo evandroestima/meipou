@@ -1,0 +1,31 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/guarda.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="3_questdata"]
+[ext_resource type="Resource" path="res://data/quests/slimes_na_estrada.tres" id="4_slimes_na_estrada"]
+[ext_resource type="Resource" path="res://data/quests/espinhos_no_caminho.tres" id="5_espinhos_no_caminho"]
+[ext_resource type="Resource" path="res://data/quests/o_gigante_de_musgo.tres" id="6_o_gigante_de_musgo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_click"]
+size = Vector2(28, 62)
+
+[node name="GuardNpc" type="Node2D"]
+script = ExtResource("1_script")
+npc_name = "GUARDA BRENO"
+quests = Array[ExtResource("3_questdata")]([ExtResource("4_slimes_na_estrada"), ExtResource("5_espinhos_no_caminho"), ExtResource("6_o_gigante_de_musgo")])
+greeting = "Alto la! Ah, um aventureiro. O campo depois do portal anda perigoso. Pode ajudar a guarda da vila?"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+offset = Vector2(0, -32)
+
+[node name="ClickArea" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+position = Vector2(0, -31)
+shape = SubResource("RectangleShape2D_click")

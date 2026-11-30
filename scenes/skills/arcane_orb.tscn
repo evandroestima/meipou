@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/effects/magic_projectile.tscn" id="1_base"]
+
+[node name="ArcaneOrb" instance=ExtResource("1_base")]
+modulate = Color(0.85, 0.6, 1, 1)
+scale = Vector2(1.75, 1.75)
+speed = 150.0
+max_distance = 320.0
+max_hits = 8

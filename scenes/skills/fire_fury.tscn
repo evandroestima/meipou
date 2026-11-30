@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/stat_buff.gd" id="1_script"]
+
+[node name="FireFury" type="Node2D"]
+script = ExtResource("1_script")
+buff_id = &"furia_ignea"
+buff_label = "FURIA IGNEA"
+stat = &"magic_attack"
+base_bonus = 20
+extra_stats = {
+&"defense": -10
+}
+duration = 45.0
+ring_color = Color(1, 0.5, 0.2, 1)

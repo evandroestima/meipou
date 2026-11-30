@@ -11,6 +11,11 @@ extends Resource
 ## `cast_animation`. No último quadro dela, instancia `effect_scene` no mundo e chama
 ## `activate(caster: Player, skill: SkillData)` no nó raiz. Sem `effect_scene`, a
 ## habilidade aparece mas ainda não pode ser usada.
+## Passivas (`passive`): não vão para a hotbar nem são usadas; valem só por estarem aprendidas
+## (`passive_mastery_per_level`, somada à maestria de dano do Player; `passive_element` +
+## `passive_element_damage_per_level`, bônus de dano das habilidades desse elemento).
+## Elemento (`element`: fire, ice, lightning, arcane ou vazio): usado pelas passivas de elemento
+## em scaled_damage().
 
 const DIR := "res://data/skills"
 
@@ -30,6 +35,15 @@ const DIR := "res://data/skills"
 ## Animação do Player durante a conjuração; o efeito sai no último quadro.
 ## Vazio = instantânea (o efeito sai na hora, sem travar o jogador).
 @export var cast_animation: StringName = &"cast"
+## Habilidade passiva (sempre ativa depois de aprendida; não vai para a hotbar).
+@export var passive: bool = false
+## Passiva: maestria (fração do dano máximo que vira o mínimo) somada por nível.
+@export var passive_mastery_per_level: float = 0.0
+## Elemento da habilidade (&"fire", &"ice", &"lightning", &"arcane" ou vazio).
+@export var element: StringName = &""
+## Passiva: elemento que ganha bônus de dano e quanto por nível (0,04 = +4% por nível).
+@export var passive_element: StringName = &""
+@export var passive_element_damage_per_level: float = 0.0
 
 @export_group("Nível 1")
 @export var mp_cost: int = 0
@@ -47,6 +61,8 @@ const DIR := "res://data/skills"
 ## Fração somada ao efeito a cada nível (0,1 = +10%): o que cresce depende da cena
 ## (duração do congelamento, absorção do escudo, distância do teleporte...).
 @export var effect_per_level: float = 0.0
+
+const ELEMENT_NAMES := {&"fire": "FOGO", &"ice": "GELO", &"lightning": "RAIO", &"arcane": "ARCANO"}
 
 static var _all: Array[SkillData] = []
 
@@ -70,7 +86,28 @@ static func find(skill_id: StringName) -> SkillData:
 
 
 func is_implemented() -> bool:
-	return effect_scene != null
+	return effect_scene != null or passive
+
+
+## Passiva: maestria somada no nível `level` (0 se não aprendida).
+func mastery_bonus_at(level: int) -> float:
+	return passive_mastery_per_level * level if passive else 0.0
+
+
+## Passiva: bônus de dano do seu elemento no nível `level`.
+func element_bonus_at(level: int) -> float:
+	return passive_element_damage_per_level * level if passive and passive_element != &"" else 0.0
+
+
+## Bônus de dano somado das passivas aprendidas para `elem` (0,2 = +20%).
+static func element_bonus(elem: StringName) -> float:
+	if elem == &"":
+		return 0.0
+	var total := 0.0
+	for skill in all():
+		if skill.passive and skill.passive_element == elem:
+			total += skill.element_bonus_at(skill.current_level())
+	return total
 
 
 ## Nível atual (PlayerStats). 0 = não aprendida.
@@ -109,13 +146,21 @@ func current_effect_scale() -> float:
 ## Faixa de dano (mín, máx) desta habilidade no nível atual: dano mágico do conjurador × power.
 func scaled_damage(caster: Player) -> Vector2i:
 	var base := caster.magic_damage_range()
-	var mult := power_at(current_level())
+	var mult := power_at(current_level()) * (1.0 + element_bonus(element))
 	return Vector2i(maxi(1, roundi(base.x * mult)), maxi(1, roundi(base.y * mult)))
 
 
 ## Resumo dos números num nível (janela de habilidades), ex.: "DANO 136%  MP 5  RECARGA 1S".
 func level_summary(level: int) -> String:
 	var parts: PackedStringArray = []
+	if passive:
+		if passive_mastery_per_level > 0.0:
+			parts.append("MAESTRIA +%d%%" % roundi(mastery_bonus_at(maxi(level, 1)) * 100.0))
+		if passive_element_damage_per_level > 0.0:
+			parts.append("DANO DE %s +%d%%" % [ELEMENT_NAMES.get(passive_element, "?"),
+					roundi(element_bonus_at(maxi(level, 1)) * 100.0)])
+		parts.append("PASSIVA")
+		return "  ".join(parts)
 	if power > 0.0:
 		parts.append("DANO %d%%" % roundi(power_at(level) * 100.0))
 	if effect_per_level != 0.0:

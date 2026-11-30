@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/skills/maestria_do_gelo.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"maestria_do_gelo"
+display_name = "Maestria do Gelo"
+description = "Passiva: aumenta o dano de todas as habilidades de gelo."
+icon = ExtResource("2_icon")
+job = &"criomante"
+min_level = 20
+max_level = 10
+cast_animation = &""
+passive = true
+passive_element = &"ice"
+passive_element_damage_per_level = 0.04
+power = 0.0
+cooldown = 0.0

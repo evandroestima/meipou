@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_itemdata"]
+[ext_resource type="Resource" path="res://data/items/etc/folha_de_musgo.tres" id="3_folha_de_musgo"]
+[ext_resource type="Resource" path="res://data/items/use/pocao_azul.tres" id="4_pocao_azul"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"folhas_para_cha"
+title = "Folhas para cha"
+description = "Meu cha calmante leva folhas de musgo. Os musgos do campo deixam cair algumas. Pode me trazer 5 folhas?"
+progress_text = "Ainda preciso de 5 folhas de musgo para o cha."
+complete_text = "Que cheiro bom! Aqui estao algumas pocoes azuis para a sua magia."
+min_level = 1
+collect_items = Array[ExtResource("2_itemdata")]([ExtResource("3_folha_de_musgo")])
+collect_counts = Array[int]([5])
+reward_exp = 60
+reward_coins = 100
+reward_items = Array[ExtResource("2_itemdata")]([ExtResource("4_pocao_azul")])
+reward_counts = Array[int]([5])
